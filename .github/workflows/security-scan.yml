@@ -21,6 +21,7 @@ on:
       - '**/.python-version'
       - 'package.json'
       - 'scripts/**'
+      - '.github/patches/**'
       - 'Dockerfile'
       - 'docker-compose.yml'
       - '.dockerignore'
@@ -56,7 +57,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
         with:
-          version: '0.13.8'
+          version: '0.13.13'
           enable-cache: false
       - name: 通常と同じuv tool環境を導入し、その依存を検査する
         run: uv run --no-project --python 3.12 scripts/check_environment.py --audit
@@ -70,9 +71,9 @@ jobs:
           retention-days: 30
 
   container:
-    name: テスト用Docker環境のPython・OSパッケージを検査する
+    name: 開発用Docker環境のOS・Python・uvの依存を検査する
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: 検査対象のソースコードと設定をリポジトリから取得する
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -85,7 +86,7 @@ jobs:
           docker compose -p pokemon-terminal-security -f docker-compose.yml build --pull test 2>&1 | tee security-reports/container-build.txt
           docker tag pokemon-terminal-security-test pokemon-terminal-test:security-scan
 
-      - name: TrivyでPython・OSパッケージを検査し、脆弱性があれば重大度を問わず失敗にする
+      - name: Trivyでイメージ全体を検査し、脆弱性があれば重大度を問わず失敗にする
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           version: 'v0.76.2'
@@ -105,6 +106,13 @@ jobs:
         run: |
           if [ -f security-reports/container.txt ]; then
             cat security-reports/container.txt
+            {
+              echo '### Docker環境の脆弱性検査結果'
+              echo ''
+              echo '```text'
+              cat security-reports/container.txt
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Docker環境の検査レポートを検査失敗時もアップロードし、30日間保存する

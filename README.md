@@ -28,7 +28,7 @@ pokemon -c                   # 元に戻す
 ## インストール
 
 サポート・動作検証の対象は、このREADMEの `uv tool install --python 3.12` による導入です。
-CIはuv 0.13.8・Python 3.12のWindows・macOS・Linuxで通常の導入環境を再現します。
+CIはuv 0.13.13・Python 3.12のWindows・macOS・Linuxで通常の導入環境を再現します。
 pip・npm・手動配置など、ここに記載したuv以外の導入方法はサポート・検証・動作保証の対象外です。
 ホストOSやターミナルの全パッケージの安全性を保証するものではありません。
 
@@ -36,18 +36,18 @@ pip・npm・手動配置など、ここに記載したuv以外の導入方法は
 
 `pokemon` コマンドを普段使いするなら、`uv tool install` で専用の隔離環境に入れるのが手軽です。
 
-`uv --version` が0.13.8でない場合は、次の手順でインストール・更新します。
+`uv --version` が0.13.13でない場合は、次の手順でインストール・更新します。
 
 Windows PowerShell:
 
 ```powershell
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/0.13.8/install.ps1 | iex"
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/0.13.13/install.ps1 | iex"
 ```
 
 macOS / Linux:
 
 ```bash
-curl -LsSf https://astral.sh/uv/0.13.8/install.sh | sh
+curl -LsSf https://astral.sh/uv/0.13.13/install.sh | sh
 ```
 
 このリポジトリをGitHubから直接インストール:
@@ -196,7 +196,7 @@ docker compose run --rm test
 
 - 通常利用環境: Windows・macOS・Linuxで `uv tool install --python 3.12` を実行し、その環境にインストールされた直接・間接依存をpip-auditで検査します。PRではGit URLの代わりに同じパッケージ内容のローカルコピーを導入します。
 - 実行時依存: `setup.py` でバージョンを固定し、通常の導入・テスト・監査で共有します。ビルド依存は `pyproject.toml` に定義します。
-- Docker: 開発用イメージ全体のPython・OSパッケージをTrivyで別途検査します。この結果はuv利用者のホストOSを検査した結果ではありません。
+- Docker: 開発用イメージ全体のOS・Pythonパッケージとuv内の依存をTrivyで別途検査します。この結果はuv利用者のホストOSを検査した結果ではありません。
 - 既知の脆弱性は重大度・修正版の有無を問わず失敗とし、取得・検査エラーでも失敗します。検査を通す目的でパッケージや指摘を除外しません。
 - 検査レポートと解決された依存バージョンを失敗時もArtifactsへアップロードし、30日間保存します（キャンセル時を除く）。
 
