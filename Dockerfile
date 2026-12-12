@@ -1,5 +1,29 @@
+# 公式uv 0.13.13に残るCVE-2023-49092を、上流の暗号依存更新で修正する。
+# TODO: 公式uvでCVE-2023-49092が修正されたら、修正版の公式イメージを
+# バージョンとダイジェストで指定してuv・uvxを取得する構成に戻す。
+# 公式バイナリを使ったイメージ全体のTrivy検査で検出0件を確認したうえで、
+# uv-buildステージと.github/patches/uv-reqsign.patchを削除する。
+# README・CI・環境検査スクリプトのuvバージョンと説明も合わせて更新する。
+FROM rust:1.100.0-alpine3.23@sha256:9577a4edf61be25721f5fa4006ad463b83ea52c0a17c6e6b673c72c794aee738 AS uv-build
+RUN apk add --no-cache build-base cmake clang pkgconf git perl \
+    && cargo install cargo-auditable --version 0.7.8 --locked
+WORKDIR /src
+ADD --checksum=sha256:8243b73db97f8f05703cfbae89e35934ebde62e4c4f6d1bc7741f77adf36f9ec https://github.com/astral-sh/uv/archive/refs/tags/0.13.13.tar.gz /tmp/uv.tar.gz
+RUN tar -xzf /tmp/uv.tar.gz --strip-components=1 -C /src
+COPY .github/patches/uv-reqsign.patch /tmp/uv-reqsign.patch
+RUN patch -p1 < /tmp/uv-reqsign.patch \
+    && cargo update -p reqsign --precise 0.21.0 \
+    && cargo update -p rsa --precise 0.10.0 \
+    && cargo tree --locked -p uv -i rsa@0.10.0
+# 依存情報を埋め込み、再ビルドしたバイナリもTrivyの検査対象にする。
+RUN --mount=type=cache,id=pokemon-uv-fixed-target,target=/src/target,sharing=locked \
+    CARGO_BUILD_JOBS=2 cargo auditable build --locked --profile fast-build --bin uv --bin uvx \
+    && CARGO_BUILD_JOBS=2 cargo test --locked --profile fast-build -p uv-auth --lib \
+    && mkdir -p /out \
+    && cp target/fast-build/uv target/fast-build/uvx /out/
+
 FROM alpine:3.23
-COPY --from=ghcr.io/astral-sh/uv:0.13.8@sha256:5cc1805e2426484abca4ad46ea783bab281fdb225fd82d8ce6d66a81254bac85 /uv /uvx /usr/local/bin/
+COPY --from=uv-build /out/uv /out/uvx /usr/local/bin/
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \

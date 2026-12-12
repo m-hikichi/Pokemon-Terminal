@@ -1,0 +1,33 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -256,6 +256,7 @@
+-reqsign = { version = "0.20.0", features = [
++reqsign = { version = "0.21.0", features = [
+   "aws",
+   "azure",
+   "google",
+   "default-context",
++  "default-crypto",
+ ], default-features = false }
+--- a/crates/uv-auth/src/providers.rs
++++ b/crates/uv-auth/src/providers.rs
+@@ -108 +108 @@
+-        reqsign::aws::default_signer("s3", &region)
++        reqsign::aws::default_signer(reqsign::default_context(), "s3", &region)
+@@ -149 +149 @@
+-        reqsign::google::default_signer("storage.googleapis.com")
++        reqsign::google::default_signer(reqsign::default_context(), "storage.googleapis.com")
+@@ -190 +190 @@
+-        reqsign::azure::default_signer()
++        reqsign::azure::default_signer(reqsign::default_context())
+--- a/crates/uv-auth/src/credentials.rs
++++ b/crates/uv-auth/src/credentials.rs
+@@ -799 +799 @@
+-        let signer = reqsign::azure::default_signer().with_credential_provider(
++        let signer = reqsign::azure::default_signer(reqsign::default_context()).with_credential_provider(
+@@ -822 +822 @@
+-        let signer = reqsign::aws::default_signer("s3", "us-east-1")
++        let signer = reqsign::aws::default_signer(reqsign::default_context(), "s3", "us-east-1")
+@@ -843 +843 @@
+-            reqsign::azure::default_signer().with_credential_provider(EmptyAzureCredentialProvider);
++            reqsign::azure::default_signer(reqsign::default_context()).with_credential_provider(EmptyAzureCredentialProvider);

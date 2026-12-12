@@ -67,8 +67,8 @@ def main():
                     raise subprocess.CalledProcessError(process.returncode, command)
                 return "".join(output)
 
-            if not run("uv", "--version", stdout_only=True).startswith("uv 0.13.8 "):
-                raise RuntimeError("Use uv 0.13.8 as documented in the README")
+            if run("uv", "--version", stdout_only=True).split()[:2] != ["uv", "0.13.13"]:
+                raise RuntimeError("Use uv 0.13.13 as documented in the README")
 
             # Only the source is local for PR verification; installation is the
             # same non-editable uv tool install used in the README.
