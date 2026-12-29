@@ -20,8 +20,8 @@ basculin-blue 0.582668 water
 burmy-sandy 0.809138 bug
 burmy-trash 0.613359 bug
 castform-hail 0.706363 ice
-castform-rain 0.691078 water
-castform-sun 0.701564 fire
+castform-rain 0.691060 water
+castform-sun 0.701533 fire
 deerling-fall 0.911205 normal grass
 deerling-spring 0.887947 normal grass
 deerling-summer 0.905634 normal grass
