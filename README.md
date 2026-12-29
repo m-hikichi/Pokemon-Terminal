@@ -161,14 +161,14 @@ Python 環境を汚さずに `pokemon` コマンドを導入・更新できま�
 
 ## 特別画像を選ぶ
 
-メガシンカや地域・季節ごとの姿など、70枚の特別画像を収録しています。ファイル名から `.jpg` を除いて指定するか、`-e` と絞り込み条件を組み合わせて選べます。
+メガシンカや地域・季節ごとの姿など、57枚の特別画像を収録しています。ファイル名から `.jpg` を除いて指定するか、`-e` と絞り込み条件を組み合わせて選べます。
 
 ```bash
 pokemon mewtwo-megax          # メガミュウツーX。Yは mewtwo-megay
 pokemon shellos-east          # ひがしのうみ。にしのうみは shellos-west
 pokemon gastrodon-east        # ひがしのうみ。にしのうみは gastrodon-west
 pokemon arceus-fire           # ほのおタイプ。全18タイプを英語名で指定可能
-pokemon -e -n arceus -dr      # 18タイプと従来の arceus-special を一覧表示
+pokemon -e -n arceus -dr      # アルセウスの全18タイプを一覧表示
 pokemon -e -t fire            # ほのおタイプの特別画像からランダムに選択
 ```
 

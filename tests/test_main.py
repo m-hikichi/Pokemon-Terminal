@@ -56,9 +56,7 @@ def test_extra(capsys):
 def test_extra_form_types():
     for element in Database.POKEMON_TYPES:
         main(['-e', '-n', 'arceus-', '-t', element, '-dr'])
-        forms = [p.get_name() for p in Filter.filtered_list
-                 if p.get_name() != 'arceus-special']
-        assert forms == ['arceus-' + element]
+        assert [p.get_name() for p in Filter.filtered_list] == ['arceus-' + element]
     main(['-e', '-t', 'fighting', '-n', 'mewtwo', '-dr'])
     assert [p.get_name() for p in Filter.filtered_list] == ['mewtwo-megax']
     for species in ('shellos', 'gastrodon'):
