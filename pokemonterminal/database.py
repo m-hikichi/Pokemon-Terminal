@@ -50,6 +50,13 @@ class Pokemon:
     def is_extra(self):
         return self.__id is None
 
+    def is_mega(self):
+        return self.is_extra() and self.get_name().endswith(
+            ('-mega', '-megax', '-megay', '-megaz', '-mega-x', '-mega-y', '-mega-z'))
+
+    def is_form_of(self, base):
+        return self.is_extra() and self.get_name().startswith(base.get_name() + '-')
+
     def __str__(self):
         name = self.get_name().title()
         return self.get_id() + " " + name + " at " + self.get_path()
@@ -57,10 +64,24 @@ class Pokemon:
 
 class Database:
     """The Database object is a container for all the supported Pokemon."""
-    POKEMON_TYPES = ('normal', 'fire', 'fighting', 'water', 'flying',
-                     'grass', 'poison', 'electric', 'ground', 'psychic',
-                     'rock', 'ice', 'bug', 'dragon', 'ghost', 'dark',
-                     'steel', 'fairy')
+    TYPE_LABELS = {
+        'normal': 'ノーマル', 'fire': 'ほのお', 'fighting': 'かくとう', 'water': 'みず',
+        'flying': 'ひこう', 'grass': 'くさ', 'poison': 'どく', 'electric': 'でんき',
+        'ground': 'じめん', 'psychic': 'エスパー', 'rock': 'いわ', 'ice': 'こおり',
+        'bug': 'むし', 'dragon': 'ドラゴン', 'ghost': 'ゴースト', 'dark': 'あく',
+        'steel': 'はがね', 'fairy': 'フェアリー',
+    }
+    POKEMON_TYPES = tuple(TYPE_LABELS)
+    FORM_LABELS = {
+        'east': 'ひがしのうみ', 'west': 'にしのうみ', 'blue': 'あおすじ',
+        'spring': 'はる', 'summer': 'なつ', 'fall': 'あき', 'winter': 'ふゆ',
+        'sandy': 'すなちのミノ', 'trash': 'ゴミのミノ',
+        'hail': 'ゆきぐも', 'rain': 'あまみず', 'sun': 'たいよう',
+        'attack': 'アタック', 'defense': 'ディフェンス', 'speed': 'スピード',
+        'origin': 'オリジン', 'resolute': 'かくごのすがた', 'therian': 'れいじゅう',
+        'black': 'ブラック', 'white': 'ホワイト', 'pirouette': 'ステップ', 'sky': 'スカイ',
+        'fan': 'スピン', 'frost': 'フロスト', 'heat': 'ヒート', 'mow': 'カット', 'wash': 'ウォッシュ',
+    }
     __directory = ""  # The global location of the code.
     MAX_ID = 719  # Highest possible Pokemon ID.
     REGIONS = ('kanto', 'johto', 'hoenn', 'sinnoh', 'unova', 'kalos')
@@ -68,6 +89,7 @@ class Database:
     def __init__(self):
         self.__pokemon_list = []
         self.__pokemon_dictionary = {}
+        self.__japanese_names = {}
         self.__pokemon_type_dictionary = {}
         self.directory = os.path.dirname(os.path.realpath(__file__))
         for pkmn_t in self.POKEMON_TYPES:
@@ -96,6 +118,20 @@ class Database:
         if pkmns is None:
             return None
         return random.choice(pkmns) if single else pkmns
+
+    def display_name(self, pokemon):
+        name = pokemon.get_name()
+        species, _, form = name.partition('-') if pokemon.is_extra() else (name, '', '')
+        label = self.__japanese_names.get(species)
+        if not label:
+            return name.title()
+        if pokemon.is_mega():
+            label = 'メガ' + label + form.removeprefix('mega').lstrip('-').upper()
+        elif form in self.TYPE_LABELS:
+            label += f"（{self.TYPE_LABELS[form]}タイプ）"
+        elif form:
+            label += f"（{self.FORM_LABELS.get(form, form)}）"
+        return f"{label} [{name.title()}]"
 
     def get_all(self):
         # Get all the Pokemon.
@@ -287,6 +323,7 @@ class Database:
                     raise Exception("Duplicate localized names detected: "
                                     + alias)
                 self.__pokemon_dictionary[alias] = pokemon
+                self.__japanese_names[pokemon.get_name()] = alias
 
     def __determine_region(self, identifier):
         """Determine which region a Pokemon is from."""

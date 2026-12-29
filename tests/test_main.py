@@ -2,7 +2,12 @@
 
 # To run the tests, use: python3 -m pytest --capture=sys
 
-from pokemonterminal.database import Database
+from pathlib import Path
+
+import pytest
+
+from pokemonterminal import main as cli
+from pokemonterminal.database import Database, Pokemon
 from pokemonterminal.filters import Filter, RegionFilter, NonExtrasFilter
 from pokemonterminal.main import main
 from tests.test_utils import region_dict
@@ -64,6 +69,78 @@ def test_extra_form_types():
             name = f'{species}-{coast}'
             main([name, '-dr'])
             assert [p.get_name() for p in Filter.filtered_list] == [name]
+
+
+@pytest.fixture
+def shown(monkeypatch, tmp_path):
+    paths = []
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path))
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path))
+    monkeypatch.setattr(cli.PlatformNamedEvent, "exists", lambda name: False)
+    monkeypatch.setattr(cli.scripter, "change_terminal", paths.append)
+    monkeypatch.setattr(cli.scripter, "change_wallpaper", paths.append)
+    return paths
+
+
+def test_japanese_form_preview(shown, capsys):
+    for args, label in ((['カラナクシ', '-e'], 'カラナクシ（ひがしのうみ）'),
+                        (['アルセウス', '-e', '-t', 'ほのお'], 'アルセウス（ほのおタイプ）'),
+                        (['ミュウツー', '-mm'], 'メガミュウツーY')):
+        main([*args, '-dr'])
+        assert any(label in line and '選びました' in line for line in capsys.readouterr().out.splitlines())
+    assert not shown
+
+
+def test_alternate_coast(shown):
+    for name, number, species in (('カラナクシ', '422', 'shellos'), ('トリトドン', '423', 'gastrodon')):
+        main([name])
+        assert Path(shown[-1]).stem == number
+        for args in ([name, '-e'], ['-e', name], ['-n', name, '--extras'], [number, '-e']):
+            main(args)
+            assert Path(shown[-1]).stem == species + '-east'
+
+
+def test_arceus_cycle(shown):
+    for _ in range(19):
+        main(['アルセウス', '-e'])
+    assert {Path(p).stem for p in shown[:18]} == {'arceus-' + t for t in Database.POKEMON_TYPES}
+    assert shown[-1] == shown[0]
+    for label, element in (('ほのお', 'fire'), ('ドラゴン', 'dragon'), ('フェアリー', 'fairy')):
+        main(['アルセウス', '-e', '-t', label])
+        assert Path(shown[-1]).stem == 'arceus-' + element
+
+
+def test_mega_cycle(shown, capsys):
+    main(['ミュウツー', '-m'])
+    main(['ミュウツー', '--mega', '-dr'])
+    main(['ミュウツー', '-m', '-w'])
+    main(['ミュウツー', '--mega'])
+    main(['150', '-m'])
+    main(['ミュウツー', '-mm'])
+    main(['ミュウツー', '--mega', '--mega'])
+    main(['ピカチュウ', '-m'])
+    assert [Path(p).stem for p in shown] == ['mewtwo-mega' + x for x in 'xxyxyy']
+    assert 'メガシンカの画像がありません' in capsys.readouterr().out
+
+
+def test_failed_change_preserves_turn(shown, monkeypatch):
+    def fail(path):
+        raise OSError("test")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(cli.scripter, 'change_terminal', fail)
+        with pytest.raises(OSError):
+            main(['ミュウツー', '--mega'])
+    main(['ミュウツー', '-m'])
+    assert Path(shown[-1]).stem == 'mewtwo-megax'
+
+
+def test_mega_with_third_form(shown, monkeypatch):
+    z = Pokemon(None, 'mewtwo-megaz', 'kanto', 'mewtwo-megaz.jpg', 'psychic', '', 0.5)
+    monkeypatch.setattr(Filter, 'POKEMON_LIST', [z] + Filter.POKEMON_LIST)
+    for _ in range(4):
+        main(['ミュウツー', '--mega'])
+    assert [Path(p).stem for p in shown] == ['mewtwo-mega' + x for x in 'xyzx']
 
 
 def test_region_names(capsys):

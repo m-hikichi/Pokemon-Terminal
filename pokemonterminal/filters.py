@@ -16,6 +16,9 @@ class Filter(Action):
         Filter.FILTERS.append(cls)
 
     def __call__(self, parser, namespace, value, option_string=None):
+        if self.nargs == 0:
+            value = (getattr(namespace, self.dest) or 0) + 1
+        setattr(namespace, self.dest, value)
         Filter.filtered_list = [pkmn for pkmn in Filter.filtered_list
                                 if self.matches(pkmn, value)]
 
@@ -28,8 +31,8 @@ class NameFilter(Filter):
         if value.isascii():
             return value in pokemon.get_name()
         if Filter.DATABASE.pokemon_name_exists(value):
-            return Filter.DATABASE.get_pokemon_by_name(value).get_name() == \
-                pokemon.get_name()
+            base = Filter.DATABASE.get_pokemon_by_name(value)
+            return pokemon.get_name() == base.get_name() or pokemon.is_form_of(base)
         return False
 
 
@@ -70,3 +73,8 @@ class NonExtrasFilter(Filter):
 class ExtrasFilter(Filter):
     def matches(self, pokemon: Pokemon, value):
         return pokemon.is_extra()
+
+
+class MegaFilter(Filter):
+    def matches(self, pokemon: Pokemon, value):
+        return pokemon.is_mega()

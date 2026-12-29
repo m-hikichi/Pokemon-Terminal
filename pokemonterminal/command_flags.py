@@ -1,4 +1,3 @@
-import sys
 import argparse
 import textwrap
 import pokemonterminal.filters as filters
@@ -13,15 +12,16 @@ SLIDESHOW_DEFAULT = 10.0
 
 # ヘルプの説明欄（インデント24）に収まる折り返し幅。
 _HELP_WIDTH = 48
+_TYPE_NAMES = {label: key for key, label in Database.TYPE_LABELS.items()}
 
 
-def _choices_block(values):
+def _choices_block(values, width=_HELP_WIDTH):
     """選択肢の一覧を、ヘルプの説明欄の幅に折り返した文字列にする。
 
     一覧をベタ書きせず Database から生成することで、地方やタイプが
     追加されたときにヘルプの更新漏れが起きないようにしている。
     """
-    return '\n'.join(textwrap.wrap(' '.join(values), _HELP_WIDTH))
+    return '\n'.join(textwrap.wrap(' '.join(values), width))
 
 
 class _HelpFormatter(argparse.RawTextHelpFormatter):
@@ -58,6 +58,10 @@ parser = argparse.ArgumentParser(
            '  pokemon 25                   ID で指定\n'
            '  pokemon pikachu              英語名で指定\n'
            '  pokemon ピカチュウ             日本語名で指定\n'
+           '  pokemon カラナクシ -e         ひがしのうみの姿\n'
+           '  pokemon アルセウス -e         実行するたびに次のタイプへ\n'
+           '  pokemon アルセウス -e -t ほのお  ほのおタイプを指定\n'
+           '  pokemon ミュウツー -m         メガミュウツーX・Yを交互に表示\n'
            '  pokemon -n saur              英語名の部分一致で絞り込んでランダム\n'
            '  pokemon -r kanto -t fire     カントー地方のほのおタイプからランダム\n'
            '  pokemon -l                   明るい画像だけからランダム\n'
@@ -95,7 +99,7 @@ _basic_group.add_argument(
     help='このヘルプを表示して終了します')
 
 _filters_group = parser.add_argument_group(
-    '絞り込み（条件に合うポケモンからランダムに1匹選ばれます）')
+    '絞り込みと姿の指定')
 _filters_group.add_argument(
     '-n',
     '--name',
@@ -122,11 +126,13 @@ _filters_group.add_argument(
     metavar='TYPE',
     help='タイプで絞り込みます（複数指定できます）\n'
          '第2タイプも判定の対象になります\n'
+         '日本語名と英語名の両方に対応します\n'
+         + _choices_block(Database.TYPE_LABELS.values(), width=26) + '\n'
          + _choices_block(Database.POKEMON_TYPES),
     action=filters.TypeFilter,
     choices=Database.POKEMON_TYPES,
     nargs='*',
-    type=str.lower)
+    type=lambda value: _TYPE_NAMES.get(value, value.lower()))
 _filters_group.add_argument(
     '-l',
     '--light',
@@ -151,19 +157,29 @@ _filters_group.add_argument(
     nargs='?',
     type=float,
     action=filters.DarkFilter)
-_filters_group.add_argument(
+_forms = _filters_group.add_mutually_exclusive_group()
+_forms.add_argument(
     '-ne',
     '--no-extras',
     help='特別画像（メガシンカ・フォルム違いなど）を除き、\n'
          '通常のポケモンだけを対象にします',
     nargs=0,
     action=filters.NonExtrasFilter)
-_filters_group.add_argument(
+_forms.add_argument(
     '-e',
     '--extras',
-    help='特別画像だけを対象にします',
-    nargs=0,
+    help='指定したポケモンの別の姿を表示します\n'
+         '同じコマンドを実行するたびに次の姿へ進みます\n'
+         '名前を省略すると特別画像からランダムに選びます',
+    nargs=0, default=0,
     action=filters.ExtrasFilter)
+_forms.add_argument(
+    '-m',
+    '--mega',
+    help='メガシンカした姿を表示します\n'
+         '同じコマンドで順に切り替え、-mm で2番目を指定できます',
+    nargs=0, default=0,
+    action=filters.MegaFilter)
 
 _misc_group = parser.add_argument_group('動作の指定')
 _misc_group.add_argument(
@@ -190,6 +206,3 @@ _misc_group.add_argument(
     help='背景も壁紙も変更せず、結果の確認だけを行います\n'
          '（-v の内容もあわせて表示されます）',
     action='store_true')
-
-
-is_slideshow = '-ss' in sys.argv or '--slideshow' in sys.argv
