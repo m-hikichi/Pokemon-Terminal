@@ -159,6 +159,19 @@ Python 環境を汚さずに `pokemon` コマンドを導入・更新できま�
 - 空行は無視される
 - 同じ名前が重複していると起動時にエラーになる
 
+## 特別画像を選ぶ
+
+メガシンカや地域・季節ごとの姿など、70枚の特別画像を収録しています。ファイル名から `.jpg` を除いて指定するか、`-e` と絞り込み条件を組み合わせて選べます。
+
+```bash
+pokemon mewtwo-megax          # メガミュウツーX。Yは mewtwo-megay
+pokemon shellos-east          # ひがしのうみ。にしのうみは shellos-west
+pokemon gastrodon-east        # ひがしのうみ。にしのうみは gastrodon-west
+pokemon arceus-fire           # ほのおタイプ。全18タイプを英語名で指定可能
+pokemon -e -n arceus -dr      # 18タイプと従来の arceus-special を一覧表示
+pokemon -e -t fire            # ほのおタイプの特別画像からランダムに選択
+```
+
 ## カスタム画像を追加
 
 以下のフォルダに `jpg` を置くと、`pokemon -e` で選べる特別画像に加わります。拡張子を除いたファイル名でも指定できます。

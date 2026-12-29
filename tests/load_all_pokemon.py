@@ -55,12 +55,16 @@ def load_pokemon(filename='pokemon.txt'):
         return [make_a_pokemon(i, line) for i, line in enumerate(in_file, 1)]
 
 
-def make_an_extra_pokemon(filename, in_ext='.jpg'):
+def make_an_extra_pokemon(filename, forms, in_ext='.jpg'):
     name, ext = os.path.splitext(filename)
     if ext.lower() == in_ext:
         name = name.lower()
         path = os.path.join(EXTRA_DIR, filename)
         father = g_pokemon_dict.get(name.split('-')[0])
+        if name in forms:
+            _, level, primary, secondary = forms[name]
+            return Pokemon(None, name, father.get_region(), path,
+                           primary, secondary, float(level))
         if father:
             return Pokemon(None, name,
                            father.get_region(), path,
@@ -75,7 +79,10 @@ def make_an_extra_pokemon(filename, in_ext='.jpg'):
 def load_extra(image_dir=None):
     """Load all the file names of the images in the Extra folder."""
     filenames = os.listdir(image_dir or EXTRA_DIR)
-    return [make_an_extra_pokemon(filename) for filename in filenames]
+    with open(os.path.join(DATA_DIR, 'extra.txt'), encoding='utf-8') as data:
+        rows = [line.split() for line in data if line.strip()]
+    forms = {row[0]: (row + [''])[:4] for row in rows}
+    return [make_an_extra_pokemon(filename, forms) for filename in filenames]
 
 
 def load_all_pokemon():

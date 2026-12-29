@@ -238,12 +238,18 @@ class Database:
     def __load_extra(self):
         """Load all the file names of the images in the Extra folder."""
         extra_dir = os.path.join(self.directory, "Images", "Extra")
+        with open(os.path.join(self.directory, "Data", "extra.txt"), encoding="utf-8") as data:
+            forms = {name: fields for name, *fields in (line.split() for line in data if line.strip())}
         for file in os.listdir(extra_dir):
             name, ext = os.path.splitext(file.lower())
             if ext == '.jpg':
                 path = os.path.join(extra_dir, file)
                 father = self.__pokemon_dictionary.get(name.split("-")[0])
-                if father is not None:
+                if name in forms:
+                    level, primary, *secondary = forms[name]
+                    pokemon = Pokemon(None, name, father.get_region(), path,
+                                      primary, secondary[0] if secondary else "", level)
+                elif father is not None:
                     pokemon = Pokemon(None, name, father.get_region(),
                                       path, father.get_pkmn_type(),
                                       father.get_pkmn_type_secondary(),

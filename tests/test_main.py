@@ -53,6 +53,21 @@ def test_extra(capsys):
     assert str(random.choice(Filter.filtered_list)).startswith('---')
 
 
+def test_extra_form_types():
+    for element in Database.POKEMON_TYPES:
+        main(['-e', '-n', 'arceus-', '-t', element, '-dr'])
+        forms = [p.get_name() for p in Filter.filtered_list
+                 if p.get_name() != 'arceus-special']
+        assert forms == ['arceus-' + element]
+    main(['-e', '-t', 'fighting', '-n', 'mewtwo', '-dr'])
+    assert [p.get_name() for p in Filter.filtered_list] == ['mewtwo-megax']
+    for species in ('shellos', 'gastrodon'):
+        for coast in ('east', 'west'):
+            name = f'{species}-{coast}'
+            main([name, '-dr'])
+            assert [p.get_name() for p in Filter.filtered_list] == [name]
+
+
 def test_region_names(capsys):
     try:
         main(['-r', 'wrong_region', '-dr'])

@@ -1,0 +1,57 @@
+arceus-bug 0.872893 bug
+arceus-dark 0.870365 dark
+arceus-dragon 0.872843 dragon
+arceus-electric 0.875694 electric
+arceus-fairy 0.878887 fairy
+arceus-fighting 0.872282 fighting
+arceus-fire 0.873671 fire
+arceus-flying 0.876054 flying
+arceus-ghost 0.872128 ghost
+arceus-grass 0.874188 grass
+arceus-ground 0.875191 ground
+arceus-ice 0.875868 ice
+arceus-normal 0.849763 normal
+arceus-poison 0.872345 poison
+arceus-psychic 0.873142 psychic
+arceus-rock 0.875205 rock
+arceus-steel 0.866149 steel
+arceus-water 0.875272 water
+basculin-blue 0.582668 water
+burmy-sandy 0.809138 bug
+burmy-trash 0.613359 bug
+castform-hail 0.706476 ice
+castform-rain 0.691078 water
+castform-sun 0.701564 fire
+deerling-fall 0.911205 normal grass
+deerling-spring 0.887947 normal grass
+deerling-summer 0.905634 normal grass
+deerling-winter 0.903900 normal grass
+deoxys-attack 0.547642 psychic
+deoxys-defense 0.589515 psychic
+deoxys-speed 0.436239 psychic
+gastrodon-east 0.454518 water ground
+gastrodon-west 0.460333 water ground
+giratina-origin 0.532126 ghost dragon
+keldeo-resolute 0.476265 water fighting
+kyurem-black 0.274604 dragon ice
+kyurem-white 0.608411 dragon ice
+landorus-therian 0.923412 ground flying
+meloetta-pirouette 0.937691 normal fighting
+mewtwo-megax 0.861095 psychic fighting
+mewtwo-megay 0.853651 psychic
+rotom-fan 0.561855 electric flying
+rotom-frost 0.579257 electric ice
+rotom-heat 0.533218 electric fire
+rotom-mow 0.548412 electric grass
+rotom-wash 0.543963 electric water
+sawsbuck-fall 0.340546 normal grass
+sawsbuck-spring 0.314321 normal grass
+sawsbuck-summer 0.330765 normal grass
+sawsbuck-winter 0.359241 normal grass
+shaymin-sky 0.923710 grass flying
+shellos-east 0.616894 water
+shellos-west 0.892248 water
+thundurus-therian 0.937308 electric flying
+tornadus-therian 0.620271 flying
+wormadam-sandy 0.698175 bug ground
+wormadam-trash 0.589313 bug steel
