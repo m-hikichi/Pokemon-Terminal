@@ -36,6 +36,17 @@ def broken_test_two_letters(capsys):
     assert 'butterfree' not in out.lower()
 
 
+def test_default_wallpapers():
+    main(['-dr'])
+    assert len(Filter.filtered_list) == Database.MAX_ID
+    assert all(not p.is_extra() for p in Filter.filtered_list)
+    main(['-r', 'kanto', '-dr'])
+    assert len(Filter.filtered_list) == len(db.get_kanto())
+    extra = db.get_extra()[0]
+    main([extra.get_name(), '-dr'])
+    assert [p.get_path() for p in Filter.filtered_list] == [extra.get_path()]
+
+
 def test_extra(capsys):
     main(['-e', '-dr'])
     # TODO: Assertion based on number of files on ./Extras

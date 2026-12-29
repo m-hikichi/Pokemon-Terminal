@@ -33,6 +33,12 @@ def main(argv=None):
             x for x in Filter.filtered_list if options.name == x.get_name()
         ]
 
+    # Keep explicit Extra selections, including exact names and -e.
+    if options.id == 0:
+        regular = [p for p in Filter.filtered_list if not p.is_extra()]
+        if regular:
+            Filter.filtered_list = regular
+
     size = len(Filter.filtered_list)
     if size == 0:
         print("No pokemon matches the specified filters")

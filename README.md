@@ -5,6 +5,7 @@
 ターミナルの背景・デスクトップの壁紙を、ポケモンの画像に変えるCLIツールです。
 [LazoVelko/Pokemon-Terminal](https://github.com/LazoVelko/Pokemon-Terminal) の fork で、**日本語まわりを強化**しています。
 
+- **通常版719枚をフルHDで収録** — ランダム表示とスライドショーは通常版から選びます。
 - 🇯🇵 **日本語名でそのまま指定できる** — `pokemon ピカチュウ`（本家は英語名 / ID のみ）
 - 📖 **ヘルプも日本語** — `pokemon -h` が実行例つきの日本語ガイドになっている
 - ⚡ **1コマンドで導入** — `uv tool install` の手順を用意
@@ -17,12 +18,12 @@ pokemon -c                   # 元に戻す
 ```
 
 <p align="center">
-  <img src="https://i.imgur.com/n34fXyp.png" width="700" alt="Pikachu preview" />
-  <img src="https://i.imgur.com/bLajJfw.png" width="430" alt="Bulbasaur preview" />
-  <img src="https://i.imgur.com/ZzQhJuE.png" width="430" alt="Squirtle preview" />
-  <img src="https://i.imgur.com/54fvKOQ.png" width="430" alt="Charizard preview" />
-  <img src="https://i.imgur.com/xaHPMUd.png" width="430" alt="Eevee preview" />
-  <img src="https://i.imgur.com/W41EHr2.png" width="430" alt="Clefairy preview" />
+  <img src="pokemonterminal/Images/Generation%20I%20-%20Kanto/025.jpg" width="700" alt="Pikachu preview" />
+  <img src="pokemonterminal/Images/Generation%20I%20-%20Kanto/001.jpg" width="430" alt="Bulbasaur preview" />
+  <img src="pokemonterminal/Images/Generation%20I%20-%20Kanto/007.jpg" width="430" alt="Squirtle preview" />
+  <img src="pokemonterminal/Images/Generation%20I%20-%20Kanto/006.jpg" width="430" alt="Charizard preview" />
+  <img src="pokemonterminal/Images/Generation%20I%20-%20Kanto/133.jpg" width="430" alt="Eevee preview" />
+  <img src="pokemonterminal/Images/Generation%20I%20-%20Kanto/035.jpg" width="430" alt="Clefairy preview" />
 </p>
 
 ## インストール
@@ -160,7 +161,7 @@ Python 環境を汚さずに `pokemon` コマンドを導入・更新できま�
 
 ## カスタム画像を追加
 
-以下のフォルダに `jpg` を置くと、候補に加わります。
+以下のフォルダに `jpg` を置くと、`pokemon -e` で選べる特別画像に加わります。拡張子を除いたファイル名でも指定できます。
 
 - `pokemonterminal/Images/Extra`
 

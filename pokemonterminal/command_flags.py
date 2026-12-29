@@ -52,7 +52,7 @@ parser = argparse.ArgumentParser(
     # help 文字列の改行をそのまま出す RawText を使い、改行位置は手で決める。
     formatter_class=_HelpFormatter,
     description='ターミナルの背景 / デスクトップの壁紙を、ポケモンの画像に変更します。\n'
-                'オプションを何も指定しない場合は、全ポケモンからランダムに1匹選ばれます。',
+                '通常は図鑑番号のあるポケモンからランダムに1匹選びます。',
     epilog='使用例:\n'
            '  pokemon                      ランダムに1匹\n'
            '  pokemon 25                   ID で指定\n'
@@ -161,7 +161,7 @@ _filters_group.add_argument(
 _filters_group.add_argument(
     '-e',
     '--extras',
-    help='逆に、その特別画像だけを対象にします',
+    help='特別画像だけを対象にします',
     nargs=0,
     action=filters.ExtrasFilter)
 
