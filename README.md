@@ -1,240 +1,272 @@
-# Pokemon-Terminal（日本語対応 fork）
+# Pokemon-Terminal（日本語版）
 
 [![CI](https://github.com/m-hikichi/Pokemon-Terminal/actions/workflows/ci.yml/badge.svg)](https://github.com/m-hikichi/Pokemon-Terminal/actions/workflows/ci.yml)
 
-ターミナルの背景・デスクトップの壁紙を、ポケモンの画像に変えるCLIツールです。
-[LazoVelko/Pokemon-Terminal](https://github.com/LazoVelko/Pokemon-Terminal) の fork で、**日本語まわりを強化**しています。
+日本語のポケモン名や図鑑番号で、ターミナルの背景やデスクトップの壁紙を変更できる CLI ツールです。
+[LazoVelko/Pokemon-Terminal](https://github.com/LazoVelko/Pokemon-Terminal) から派生した日本語対応版です。
 
-- **通常版719枚をフルHDで収録** — ランダム表示とスライドショーは通常版から選びます。
-- 🇯🇵 **日本語名でそのまま指定できる** — `pokemon ピカチュウ`（本家は英語名 / ID のみ）
-- 📖 **ヘルプも日本語** — `pokemon -h` が実行例つきの日本語ガイドになっている
-- ⚡ **1コマンドで導入** — `uv tool install` の手順を用意
+**フル HD（1920 × 1080）の壁紙を計776枚収録**しています。通常版は No.001 フシギダネから No.719 ディアンシーまでの719枚。さらに、20種のポケモンに地域・季節・タイプの違いやメガシンカなどの特別画像（Extra）が57枚あります。
 
-```bash
-pokemon ピカチュウ           # 日本語名で指定
-pokemon 25                   # ID で指定
-pokemon -r kanto -t fire     # カントー地方のほのおタイプからランダム
-pokemon -c                   # 元に戻す
+```powershell
+pokemon ピカチュウ            # ターミナルの背景を変更
+pokemon ピカチュウ -w         # デスクトップの壁紙を変更
+pokemon カラナクシ -e         # ひがしのうみの姿
+pokemon ミュウツー -m         # メガミュウツーXとYを交互に表示
+pokemon アルセウス -e -t ほのお # ほのおタイプを指定
 ```
 
 <p align="center">
-  <img src="pokemonterminal/Images/Generation%20I%20-%20Kanto/025.jpg" width="700" alt="Pikachu preview" />
-  <img src="pokemonterminal/Images/Generation%20I%20-%20Kanto/001.jpg" width="430" alt="Bulbasaur preview" />
-  <img src="pokemonterminal/Images/Generation%20I%20-%20Kanto/007.jpg" width="430" alt="Squirtle preview" />
-  <img src="pokemonterminal/Images/Generation%20I%20-%20Kanto/006.jpg" width="430" alt="Charizard preview" />
-  <img src="pokemonterminal/Images/Generation%20I%20-%20Kanto/133.jpg" width="430" alt="Eevee preview" />
-  <img src="pokemonterminal/Images/Generation%20I%20-%20Kanto/035.jpg" width="430" alt="Clefairy preview" />
+  <img src="pokemonterminal/Images/Generation%20I%20-%20Kanto/025.jpg" width="700" alt="ピカチュウの壁紙" />
 </p>
+
+[インストール](#インストール) · [使い方](#使い方) · [特別画像を選ぶ](#特別画像を選ぶ) · [スライドショー](#スライドショー) · [対応環境](#対応環境)
 
 ## インストール
 
-サポート・動作検証の対象は、このREADMEの `uv tool install --python 3.12` による導入です。
-CIはuv 0.13.13・Python 3.12のWindows・macOS・Linuxで通常の導入環境を再現します。
-pip・npm・手動配置など、ここに記載したuv以外の導入方法はサポート・検証・動作保証の対象外です。
-ホストOSやターミナルの全パッケージの安全性を保証するものではありません。
+サポート対象の導入方法は `uv tool install --python 3.12` です。[CI](.github/workflows/ci.yml) では Windows・macOS・Linux で uv 0.13.13 と Python 3.12 を使用しています。
 
-### uv
+<details>
+<summary>uv 0.13.13 をインストールする</summary>
 
-`pokemon` コマンドを普段使いするなら、`uv tool install` で専用の隔離環境に入れるのが手軽です。
+`uv --version` でバージョンを確認できます。CI と同じバージョンを導入する場合は、OS に合わせて以下のコマンドを実行してください。
 
-`uv --version` が0.13.13でない場合は、次の手順でインストール・更新します。
-
-Windows PowerShell:
+**Windows PowerShell**
 
 ```powershell
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/0.13.13/install.ps1 | iex"
 ```
 
-macOS / Linux:
+**macOS / Linux**
 
 ```bash
 curl -LsSf https://astral.sh/uv/0.13.13/install.sh | sh
 ```
 
-このリポジトリをGitHubから直接インストール:
+</details>
+
+Git が使える環境で、次のコマンドを実行します。
 
 ```bash
 uv tool install --python 3.12 "git+https://github.com/m-hikichi/Pokemon-Terminal.git"
 ```
 
-更新する場合:
+`-dr` を付けると背景を変更せずに選択結果を確認できます。`ichooseyou` は `pokemon` と同じ動作をする別名です。
 
-```bash
-uv tool upgrade pokemon-terminal
+```powershell
+pokemon ピカチュウ -dr
+pokemon -h
 ```
 
-以前の手順で導入した環境を揃え直す場合:
+インストール後に `pokemon` が見つからない場合は、`uv tool update-shell` を実行し、ターミナルを開き直してください。
+
+### 更新・アンインストール
+
+| 操作 | コマンド |
+|---|---|
+| 更新 | `uv tool upgrade pokemon-terminal` |
+| アンインストール | `uv tool uninstall pokemon-terminal` |
+
+GitHub から画像も含めて入れ直す場合は、以下を実行します。手元で編集した画像を使う場合は[ローカルからのインストール手順](#カスタム画像を追加)を参照してください。
 
 ```bash
-uv tool install --force --python 3.12 "git+https://github.com/m-hikichi/Pokemon-Terminal.git"
-```
-
-### アンインストール
-
-```bash
-uv tool uninstall pokemon-terminal
+uv tool install --force --refresh-package pokemon-terminal --python 3.12 "git+https://github.com/m-hikichi/Pokemon-Terminal.git"
 ```
 
 ## 使い方
 
-```bash
-pokemon [オプション] [ID または 名前]
+`pokemon` だけを実行すると、通常版719枚の中からランダムに1枚を表示します。1匹を指定するには日本語名、英語名、図鑑番号のいずれかを使います。
+
+```powershell
+pokemon
+pokemon フシギダネ   # 日本語名
+pokemon bulbasaur   # 英語名
+pokemon 1           # 図鑑番号
+pokemon イーブイ -w  # デスクトップの壁紙を変更
+pokemon -c          # ターミナルの背景画像を解除
 ```
 
-よく使う例:
+`-w`（`--wallpaper`）を付けるとデスクトップの壁紙を変更します。`-c`（`--clear`）でターミナルの背景画像を解除できます。ポケモン名や図鑑番号と `-c` は併用できません。
 
-```bash
-pokemon                   # ランダムに1匹
-pokemon 25                # ID で指定
-pokemon pikachu           # 英語名で指定
-pokemon ピカチュウ          # 日本語名で指定
-pokemon -n saur           # 英語名の部分一致で絞り込んでランダム
-pokemon -r kanto -t fire  # カントー地方のほのおタイプからランダム
-pokemon -w                # ターミナルではなく壁紙を変更
-pokemon -ss 5             # 5分ごとに切り替えるスライドショー
-pokemon -c                # 元に戻す（スライドショーも停止）
+> **Windows Terminal をお使いの方へ**
+>
+> 背景の変更・解除時に `settings.json` の `profiles.defaults.backgroundImage` を更新します。ファイルを書き直す際にコメントや元の書式が失われます。既存の設定を残したい場合は、先にファイルをバックアップしてください。
+
+### 候補を絞り込む
+
+```powershell
+pokemon -r kanto -t ほのお       # カントー地方のほのおタイプ
+pokemon -r johto hoenn -t みず こおり
+pokemon -n saur                 # 英語名に saur を含むポケモン
+pokemon -l 0.4 -d 0.7           # 明るさが 0.4 より大きく 0.7 より小さい画像
+pokemon -t でんき -dr           # 候補と選択結果だけを確認
 ```
 
-**オプションの全一覧・絞り込み条件・実行例は `pokemon -h` を参照してください。**
-日本語で、実行例つきで表示されます。
-
-> `ichooseyou` は `pokemon` の別名として同時にインストールされます。どちらでも同じように使えます。
-
-## 本家との違い
-
-### 日本語名で指定できる
-
-ポケモンを日本語名で呼び出せます。指定方法によって挙動が変わります。
-
-| 書き方 | 挙動 |
+| オプション | 動作 |
 |---|---|
-| `pokemon ピカチュウ` | 完全一致で1匹を指定 |
-| `pokemon -n フシギダネ` | 完全一致で絞り込み（日本語は部分一致に非対応） |
-| `pokemon -n saur` | 英語名は部分一致で絞り込み（Bulbasaur / Ivysaur / Venusaur） |
+| `-n` / `--name` | 日本語名は完全一致、英語名は部分一致で検索 |
+| `-r` / `--region` | `kanto`、`johto`、`hoenn`、`sinnoh`、`unova`、`kalos` から指定 |
+| `-t` / `--type` | 日本語名または英語名で指定（例 `ほのお`、`fire`）。第2タイプも対象 |
+| `-l` / `--light` | 指定値より明るい画像を選択。数値を省略すると `0.7` が基準 |
+| `-d` / `--dark` | 指定値より暗い画像を選択。数値を省略すると `0.42` が基準 |
+| `-ne` / `--no-extras` | 通常版だけを対象にする |
+| `-v` / `--verbose` | 候補の一覧と選択結果を表示してから背景を変更 |
+| `-dr` / `--dry-run` | 候補の一覧と選択結果を表示して終了。背景と壁紙はそのまま |
+| `-h` / `--help` | 日本語でヘルプと使用例を表示 |
 
-対応表は [`pokemonterminal/Data/pokemon_ja.txt`](pokemonterminal/Data/pokemon_ja.txt) にあります。
-
-### ヘルプが日本語
-
-`pokemon -h` を日本語化し、実行例・絞り込み条件・スライドショーの停止方法を載せています。
-本家は英語で、実行例はありません。
-
-### uv での導入手順
-
-本家 README には無い `uv tool install` の手順を用意しています。
-Python 環境を汚さずに `pokemon` コマンドを導入・更新できます。
-
-## 対応環境
-
-### ターミナル
-
-| ターミナル | 備考 |
-|---|---|
-| iTerm2 | |
-| ConEmu | Cmder などの派生も可 |
-| Terminology | |
-| Tilix | |
-| Windows Terminal | |
-| Kitty | **0.27.0 以降** |
-
-### 壁紙（デスクトップ）
-
-| 環境 | 備考 |
-|---|---|
-| Windows | |
-| macOS | |
-| GNOME | |
-| sway | |
-| swww | `swww` コマンドとデーモンの起動が必要 |
-| Openbox / i3wm | `feh` と `xprop` が必要 |
-
-対応環境は起動時に自動判定されます。うまく動かない場合は `pokemon -dr` で
-ポケモンの選択だけを確認し、背景の変更処理と切り分けてください。
-
-## 日本語名データ
-
-日本語名の対応表は [`pokemonterminal/Data/pokemon_ja.txt`](pokemonterminal/Data/pokemon_ja.txt) です。
-
-- 1行目が No.001、2行目が No.002 ... の並び順で対応
-- 空行は無視される
-- 同じ名前が重複していると起動時にエラーになる
+地方とタイプはそれぞれ複数指定できます。たとえば `-r johto hoenn -t みず こおり` は、ジョウトかホウエンに属し、みず・こおりのどちらかを持つポケモンが対象です。名前と併用するときは、`pokemon アルセウス -e -t ほのお` のように名前を先に書きます。
 
 ## 特別画像を選ぶ
 
-日本語名の後に `-e` を付けると、地域や季節、タイプの違う姿を表示できます。メガシンカには `-m` または `--mega` を使います。
+`-e`（`--extras`）で特別画像を選びます。`pokemon -e` は全57枚からランダムに1枚を選び、`pokemon -e -dr` は全候補を一覧表示します。
+メガシンカだけを選ぶには `-m`（`--mega`）を使います。`-e`、`-m`、`-ne` は併用できません。
+
+### 地域・季節・タイプで姿を変える
+
+| `pokemon カラナクシ` | `pokemon カラナクシ -e` |
+|---|---|
+| ![カラナクシ（にしのうみ）](pokemonterminal/Images/Generation%20IV%20-%20Sinnoh/422.jpg) | ![カラナクシ（ひがしのうみ）](pokemonterminal/Images/Extra/shellos-east.jpg) |
+| にしのうみ | ひがしのうみ |
+
+カラナクシとトリトドンは、通常版が「にしのうみ」、`-e` が「ひがしのうみ」です。
+名前と `-e` を指定して候補が複数残った場合は、同じコマンドを実行するたびに次の姿へ進みます。最後まで表示すると最初に戻ります。
 
 ```powershell
-pokemon カラナクシ              # にしのうみ
-pokemon カラナクシ -e           # ひがしのうみ
-pokemon トリトドン -e           # ひがしのうみ
-pokemon アルセウス -e           # 実行するたびに次のタイプへ（全18タイプ）
-pokemon アルセウス -e -t ほのお  # ほのおタイプを指定
+pokemon トリトドン -e
+pokemon シキジカ -e             # 季節ごとの4種類を順番に表示
+pokemon アルセウス -e           # ノーマルを含む全18タイプを順番に表示
 pokemon アルセウス -e -t ドラゴン
 pokemon アルセウス -e -t フェアリー
-pokemon ミュウツー -m           # 初回はメガミュウツーX
-pokemon ミュウツー --mega       # 続けて実行するとY、次はX
+pokemon ポワルン -e -t こおり   # ゆきぐも
+pokemon メロエッタ -e           # ステップフォルム
 ```
 
-同じコマンドを再実行すると、収録されている姿を順番に切り替えます。最後まで進むと最初に戻ります。
-ターミナルと壁紙（`-w`）の順番は別々に記録します。`-dr` で次の候補を確認しても順番は進みません。
+### メガシンカ
 
-一度の実行で `-mm` または `--mega --mega` と指定すると、前回の表示にかかわらず2番目の姿を選べます。
-現在のメガシンカ画像はミュウツーのX・Yです。名前を省略した `pokemon -e` は特別画像57枚からランダムに選びます。
-図鑑番号や英語名、拡張子を除いた画像ファイル名も引き続き使えます。
+収録しているメガシンカはメガミュウツーX・Yです。`-m` と `--mega` は同じ順番を共有します。初回は X、次は Y、その次は X です。
+
+| `pokemon ミュウツー -m -t かくとう` | `pokemon ミュウツー -mm` |
+|---|---|
+| ![メガミュウツーX](pokemonterminal/Images/Extra/mewtwo-megax.jpg) | ![メガミュウツーY](pokemonterminal/Images/Extra/mewtwo-megay.jpg) |
+| X の第2タイプで絞り込み | 2番目の Y を直接指定 |
+
+`-mm` は `--mega --mega` と同じ指定です。`pokemon ポワルン -ee` のように `-e` を重ねると、特別画像の候補の2番目を直接選べます。
+
+### 次に表示する姿を確認する
+
+```powershell
+pokemon アルセウス -e -dr
+pokemon ミュウツー --mega -dr
+```
+
+`-dr` を付けると、次に表示する姿を確認できます。順番は進みません。
+
+- 候補が複数ある場合は、前回表示した姿をポケモンごとに保存します。順番は `-dr` の一覧で確認できます。
+- ターミナルと壁紙（`-w`）の履歴は別々です。`-e` と `-m` も別々に記録します。
+- 該当する姿がない場合はメッセージを表示し、現在の背景を維持します。
+
+<details>
+<summary>特別画像の対象20種と収録内容を見る</summary>
+
+| ポケモン | 収録している姿 |
+|---|---|
+| ミュウツー | メガミュウツーX・Y |
+| ポワルン | たいよう・あまみず・ゆきぐも |
+| デオキシス | アタック・ディフェンス・スピード |
+| ミノムッチ、ミノマダム | すなちのミノ・ゴミのミノ |
+| カラナクシ、トリトドン | にしのうみ・ひがしのうみ |
+| ロトム | ヒート・ウォッシュ・フロスト・スピン・カット |
+| ギラティナ | オリジン |
+| シェイミ | スカイ |
+| アルセウス | 全18タイプ |
+| バスラオ | あおすじ |
+| シキジカ、メブキジカ | はる・なつ・あき・ふゆ |
+| トルネロス、ボルトロス、ランドロス | れいじゅう |
+| キュレム | ブラック・ホワイト |
+| ケルディオ | かくごのすがた |
+| メロエッタ | ステップ |
+
+57枚は [Extra フォルダ](pokemonterminal/Images/Extra) 内のファイル数です。通常版と同じ姿の画像も含みます。
+
+</details>
+
+## スライドショー
+
+`-ss`（`--slideshow`）で、候補の画像をシャッフルしてバックグラウンドで表示します。切り替え間隔は分単位の正の数で指定し、省略すると10分です。候補が1枚だけならその画像を設定して終了します。
+
+| 操作 | ターミナルの背景 | デスクトップの壁紙 |
+|---|---|---|
+| 5分ごとに切り替える | `pokemon -ss 5` | `pokemon -w -ss 5` |
+| みずタイプに限定する | `pokemon -ss 5 -t みず` | `pokemon -w -ss 5 -t みず` |
+| 停止する | `pokemon -c` | `pokemon -c -w` |
+
+`pokemon -c` はターミナル側のスライドショーを停止して背景画像を解除します。`pokemon -c -w` は壁紙側のスライドショーを停止し、最後に表示した壁紙を残します。
+
+## 対応環境
+
+実行時に利用できる環境を自動判定します。表示が変わらない場合は `pokemon ピカチュウ -dr` で画像の選択結果を確認してください。
+
+| 対象 | 対応環境 |
+|---|---|
+| ターミナル | Windows Terminal、ConEmu（Cmder など）、iTerm2、Terminology、Tilix、Kitty 0.27.0 以降 |
+| デスクトップ | Windows、macOS、GNOME、sway、swww、Openbox、i3wm |
+
+- Kitty では `kitty @ set-background-image` を実行できるようにリモート制御を設定してください。
+- swww では `swww` コマンドとデーモンの起動が必要です。
+- Openbox と i3wm では `feh` と `xprop` が必要です。
 
 ## カスタム画像を追加
 
-以下のフォルダに `jpg` を置くと、`pokemon -e` で選べる特別画像に加わります。拡張子を除いたファイル名でも指定できます。
+リポジトリの [`pokemonterminal/Images/Extra`](pokemonterminal/Images/Extra) に、既存のポケモン名やファイル名と重複しない `.jpg` を置きます。たとえば `pikachu-winter.jpg` は `pokemon ピカチュウ -e` の候補になります。拡張子を除いたファイル名を直接指定することもできます。
 
-- `pokemonterminal/Images/Extra`
-
-追加した画像を含む一覧の確認:
+画像を追加したら、リポジトリのルートでインストールし直し、一覧を確認します。
 
 ```bash
+uv tool install --force --refresh-package pokemon-terminal --python 3.12 .
 pokemon -e -dr
 ```
 
+この手順ではローカルのソースからインストールします。追加した画像を残すには、更新時も手元のソースから入れ直してください。
+
 ## 開発・テスト
 
-通常利用と同じuv tool環境へアプリをインストールした後、テスト用ツールを追加して検証します。
-追加前の実行時依存を制約として使い、追加後も依存バージョンが変化していないことを検査します。
-テストはソースツリーの外で実行し、インストール済みのアプリを読み込みます。
+### 画像と名前の対応
+
+- [`pokemon_ja.txt`](pokemonterminal/Data/pokemon_ja.txt) の行番号が図鑑番号です。空行にすると、その番号の日本語名は登録されません。異なる番号に同じ名前を登録すると読み込み時にエラーになります。
+- [`pokemon.txt`](pokemonterminal/Data/pokemon.txt) には通常版、[`extra.txt`](pokemonterminal/Data/extra.txt) には特別画像の英語名、明るさ、タイプを記録しています。`-l`、`-d`、`-t` の絞り込みに使います。
+
+### テストを実行する
+
+[`scripts/check_environment.py`](scripts/check_environment.py) の実行には uv 0.13.13 が必要です。アプリを一時的な uv tool 環境にインストールし、テスト用ツールを追加しても実行時の依存バージョンが変わらないことを確認します。テストはソースツリーの外で、インストールされたパッケージに対して実行します。
 
 ```bash
 uv run --no-project --python 3.12 scripts/check_environment.py --test
 ```
 
-Dockerは `alpine:3.23` とAlpine公式のPython 3.12パッケージを使う開発用の補助環境です。通常利用のサポート対象は上記のuvによる導入です。
-Dockerでもuv toolでアプリをインストールし、同じ依存バージョンでテストします。
-導入にはuvを使い、追加のpipはインストールしません。検査用だけでなく、このDocker環境自体を同じ構成で使います。
+開発用の Docker 環境では Alpine 3.23 と Python 3.12 を使用します。ここでも uv でアプリとテスト用ツールを導入します。
 
 ```bash
 docker compose build --pull --no-cache test
 docker compose run --rm test
 ```
 
-## 依存パッケージのセキュリティ検査
+### 依存パッケージのセキュリティ検査
 
-[セキュリティ検査ワークフロー](.github/workflows/security-scan.yml) は、毎日日本時間09:00（UTC 00:00）、関連ファイルのPR変更時、手動操作で実行します。
-定期実行と手動実行はデフォルトブランチへの反映後に利用できます。開始時刻は混雑により遅れることがあります。
+[セキュリティ検査ワークフロー](.github/workflows/security-scan.yml) は毎日日本時間 09:00（UTC 00:00）、関連ファイルのプルリクエスト、手動操作で実行します。定期実行と手動実行はデフォルトブランチへの反映後に利用できます。
 
-- 通常利用環境: Windows・macOS・Linuxで `uv tool install --python 3.12` を実行し、その環境にインストールされた直接・間接依存をpip-auditで検査します。PRではGit URLの代わりに同じパッケージ内容のローカルコピーを導入します。
-- 実行時依存: `setup.py` でバージョンを固定し、通常の導入・テスト・監査で共有します。ビルド依存は `pyproject.toml` に定義します。
-- Docker: 開発用イメージ全体のOS・Pythonパッケージとuv内の依存をTrivyで別途検査します。この結果はuv利用者のホストOSを検査した結果ではありません。
-- 既知の脆弱性は重大度・修正版の有無を問わず失敗とし、取得・検査エラーでも失敗します。検査を通す目的でパッケージや指摘を除外しません。
-- 検査レポートと解決された依存バージョンを失敗時もArtifactsへアップロードし、30日間保存します（キャンセル時を除く）。
+- Windows・macOS・Linux でアプリを一時的な uv tool 環境に導入し、実行時の外部依存がある場合に pip-audit で直接・間接依存を検査します。実行時の依存は [`setup.py`](setup.py)、ビルド時の依存は [`pyproject.toml`](pyproject.toml) に定義しています。
+- 開発用 Docker イメージの OS・Python パッケージと uv の依存を Trivy で検査します。ホスト OS やターミナルのパッケージは検査対象外です。
+- 重大度や修正版の有無にかかわらず、既知の脆弱性の検出や取得・検査エラーで失敗します。キャンセル時を除き、失敗時もレポートと依存バージョンを GitHub Actions の成果物として30日間保存します。
 
-ローカルで通常利用環境の依存を検査する場合:
+ローカルで実行時の依存を検査するには、次のコマンドを使います。
 
 ```bash
 uv run --no-project --python 3.12 scripts/check_environment.py --audit
 ```
 
-導入済みの古いバージョンが自動で更新されるわけではないため、`uv tool upgrade pokemon-terminal` で更新してください。
+<details>
+<summary>upstream の更新を取り込む（fork 運用）</summary>
 
-## upstream の更新を取り込む（fork 運用）
-
-本家（`upstream`）の更新を fork（`origin`）へ反映する手順です。
+本家を `upstream`、自分の fork を `origin` として登録済みの場合の手順です。
 
 ```bash
 git switch master
@@ -243,20 +275,18 @@ git rebase upstream/master
 git push origin master
 ```
 
-必要なら作業ブランチにも反映します。
+必要に応じて作業ブランチにも反映します。
 
 ```bash
 git switch <your-branch>
 git rebase master
 ```
 
-## 補足
-
-- 収録画像は第1世代〜第6世代（カントー〜カロス）のポケモンです。
-- 画像はプロジェクトの著作権・ライセンス条件に従って利用してください。
-- 一部のターミナルでは、透明度を手動で調整すると見やすくなります。
+</details>
 
 ## クレジット
 
-- 本家: [LazoVelko/Pokemon-Terminal](https://github.com/LazoVelko/Pokemon-Terminal)
-- 画像作成・圧縮・各プラットフォーム対応のコントリビューターの皆さん
+- オリジナルのプロジェクト [LazoVelko/Pokemon-Terminal](https://github.com/LazoVelko/Pokemon-Terminal)
+- 画像作成・圧縮・各プラットフォーム対応に貢献した皆さん
+
+ソフトウェアのライセンスは [GPL v3](LICENSE) です。画像は各権利者の利用条件に従ってください。

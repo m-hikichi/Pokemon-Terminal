@@ -26,7 +26,7 @@ def package_data(relpath, folders):
 
 setup(
     name="pokemon-terminal",
-    version="1.3.0",  # Copied from package.json
+    version="2.0.0",  # Copied from package.json
 
     description="Pokemon terminal themes.",
     long_description="""
