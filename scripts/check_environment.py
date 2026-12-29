@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 
 
@@ -26,6 +27,8 @@ def capture_command_stdout(command, *, cwd, environment, log):
 
 
 def main():
+    # Windows CI redirects stdout through a code page that may not support Japanese.
+    sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument("--audit", action="store_true")
     parser.add_argument("--test", action="store_true")
