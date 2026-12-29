@@ -19,7 +19,7 @@ arceus-water 0.875272 water
 basculin-blue 0.582668 water
 burmy-sandy 0.809138 bug
 burmy-trash 0.613359 bug
-castform-hail 0.706476 ice
+castform-hail 0.706363 ice
 castform-rain 0.691078 water
 castform-sun 0.701564 fire
 deerling-fall 0.911205 normal grass
@@ -36,9 +36,9 @@ keldeo-resolute 0.476265 water fighting
 kyurem-black 0.274604 dragon ice
 kyurem-white 0.608411 dragon ice
 landorus-therian 0.923412 ground flying
-meloetta-pirouette 0.937691 normal fighting
+meloetta-pirouette 0.937504 normal fighting
 mewtwo-megax 0.861095 psychic fighting
-mewtwo-megay 0.853651 psychic
+mewtwo-megay 0.853625 psychic
 rotom-fan 0.561855 electric flying
 rotom-frost 0.579257 electric ice
 rotom-heat 0.533218 electric fire
