@@ -83,8 +83,8 @@ class Database:
         'fan': 'スピン', 'frost': 'フロスト', 'heat': 'ヒート', 'mow': 'カット', 'wash': 'ウォッシュ',
     }
     __directory = ""  # The global location of the code.
-    MAX_ID = 719  # Highest possible Pokemon ID.
-    REGIONS = ('kanto', 'johto', 'hoenn', 'sinnoh', 'unova', 'kalos')
+    MAX_ID = 809  # Highest possible Pokemon ID.
+    REGIONS = ('kanto', 'johto', 'hoenn', 'sinnoh', 'unova', 'kalos', 'alola')
 
     def __init__(self):
         self.__pokemon_list = []
@@ -162,6 +162,9 @@ class Database:
     def get_kalos(self):
         # Get all the Pokemon from the Kalos region.
         return self.__get_region("kalos")
+
+    def get_alola(self):
+        return self.__get_region("alola")
 
     def get_extra(self):
         # Get all the Extra Pokemon images available.
@@ -340,10 +343,12 @@ class Database:
             return "sinnoh"
         elif identifier < 650:
             return "unova"
-        elif identifier < 720:
+        elif identifier < 722:
             return "kalos"
+        elif identifier <= self.MAX_ID:
+            return "alola"
         else:
-            raise Exception("Pokemon ID cannot be greater than 719.")
+            raise Exception(f"Pokemon ID cannot be greater than {self.MAX_ID}.")
 
     def __determine_folder(self, identifier):
         # Determine which folder a Pokemon is from.
@@ -352,7 +357,8 @@ class Database:
                        "hoenn": "III - Hoenn",
                        "sinnoh": "IV - Sinnoh",
                        "unova": "V - Unova",
-                       "kalos": "VI - Kalos"}
+                       "kalos": "VI - Kalos",
+                       "alola": "VII - Alola"}
         suffix = suffix_dict.get(self.__determine_region(identifier))
         return os.path.join(self.directory, "Images", f"Generation {suffix}")
 

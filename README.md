@@ -5,7 +5,7 @@
 日本語のポケモン名や図鑑番号で、ターミナルの背景やデスクトップの壁紙を変更できる CLI ツールです。
 [LazoVelko/Pokemon-Terminal](https://github.com/LazoVelko/Pokemon-Terminal) から派生した日本語対応版です。
 
-**フル HD（1920 × 1080）の壁紙を計776枚収録**しています。通常版は No.001 フシギダネから No.719 ディアンシーまでの719枚。さらに、20種のポケモンに地域・季節・タイプの違いやメガシンカなどの特別画像（Extra）が57枚あります。
+**フル HD（1920 × 1080）の壁紙を計866枚収録**しています。通常版は No.001 フシギダネから No.809 メルメタルまでの809枚。さらに、20種のポケモンに地域・季節・タイプの違いやメガシンカなどの特別画像（Extra）が57枚あります。
 
 ```powershell
 pokemon ピカチュウ            # ターミナルの背景を変更
@@ -74,7 +74,7 @@ uv tool install --force --refresh-package pokemon-terminal --python 3.12 "git+ht
 
 ## 使い方
 
-`pokemon` だけを実行すると、通常版719枚の中からランダムに1枚を表示します。1匹を指定するには日本語名、英語名、図鑑番号のいずれかを使います。
+`pokemon` だけを実行すると、通常版809枚の中からランダムに1枚を表示します。1匹を指定するには日本語名、英語名、図鑑番号のいずれかを使います。
 
 ```powershell
 pokemon
@@ -94,6 +94,9 @@ pokemon -c          # ターミナルの背景画像を解除
 ### 候補を絞り込む
 
 ```powershell
+pokemon モクロー                # 図鑑番号722でも指定可能
+pokemon -r alola               # 第7世代のモクローからメルメタルまでの88匹
+pokemon -r alola -t くさ        # アローラ地方のくさタイプ
 pokemon -r kanto -t ほのお       # カントー地方のほのおタイプ
 pokemon -r johto hoenn -t みず こおり
 pokemon -n saur                 # 英語名に saur を含むポケモン
@@ -104,7 +107,7 @@ pokemon -t でんき -dr           # 候補と選択結果だけを確認
 | オプション | 動作 |
 |---|---|
 | `-n` / `--name` | 日本語名は完全一致、英語名は部分一致で検索 |
-| `-r` / `--region` | `kanto`、`johto`、`hoenn`、`sinnoh`、`unova`、`kalos` から指定 |
+| `-r` / `--region` | `kanto`、`johto`、`hoenn`、`sinnoh`、`unova`、`kalos`、`alola` から指定 |
 | `-t` / `--type` | 日本語名または英語名で指定（例 `ほのお`、`fire`）。第2タイプも対象 |
 | `-l` / `--light` | 指定値より明るい画像を選択。数値を省略すると `0.7` が基準 |
 | `-d` / `--dark` | 指定値より暗い画像を選択。数値を省略すると `0.42` が基準 |
@@ -287,6 +290,7 @@ git rebase master
 ## クレジット
 
 - オリジナルのプロジェクト [LazoVelko/Pokemon-Terminal](https://github.com/LazoVelko/Pokemon-Terminal)
+- [PokéAPI](https://pokeapi.co/) のポケモンデータと[公式イラスト集](https://github.com/PokeAPI/sprites)
 - 画像作成・圧縮・各プラットフォーム対応に貢献した皆さん
 
 ソフトウェアのライセンスは [GPL v3](LICENSE) です。画像は各権利者の利用条件に従ってください。

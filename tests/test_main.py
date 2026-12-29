@@ -143,6 +143,24 @@ def test_mega_with_third_form(shown, monkeypatch):
     assert [Path(p).stem for p in shown] == ['mewtwo-mega' + x for x in 'xyzx']
 
 
+def test_alola_selection(shown):
+    main(['-r', 'alola', '-dr'])
+    assert [int(p.get_id()) for p in Filter.filtered_list] == list(range(722, 810))
+    assert all(Path(p.get_path()).is_file() for p in Filter.filtered_list)
+    main(['-r', 'alola', '-t', 'ひこう', '-dr'])
+    assert 'rowlet' in {p.get_name() for p in Filter.filtered_list}
+    for query, number in [('フーパ', 720), ('ボルケニオン', 721), ('モクロー', 722),
+                          ('mimikyu', 778), ('カプ・コケコ', 785), ('メルメタル', 809), ('809', 809)]:
+        main([query])
+        assert Path(shown[-1]).name == f'{number}.jpg'
+
+
+def test_id_after_last_species_does_not_select_extra(shown, capsys):
+    main([str(Database.MAX_ID + 1)])
+    assert not shown
+    assert str(Database.MAX_ID) in capsys.readouterr().out
+
+
 def test_region_names(capsys):
     try:
         main(['-r', 'wrong_region', '-dr'])

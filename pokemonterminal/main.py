@@ -90,15 +90,14 @@ def main(argv=None):
     elif options.id <= 0:
         target = random.choice(Filter.filtered_list)
     else:
-        options.id -= 1
-        if len(Filter.POKEMON_LIST) > options.id:
+        if Filter.DATABASE.pokemon_id_exists(options.id):
             if len(sys.argv) > 2:
                 print("ID has been specified, ignoring all filters.")
             size = 1
-            target = Filter.POKEMON_LIST[options.id]
+            target = Filter.DATABASE.get_pokemon_by_id(options.id)
             Filter.filtered_list = [target]
         else:
-            print("Invalid id specified")
+            print(f"図鑑番号は1から{Filter.DATABASE.MAX_ID}の範囲で指定してください。")
             return
 
     if options.verbose or options.dry_run:

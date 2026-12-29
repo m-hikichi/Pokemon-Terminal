@@ -14,7 +14,7 @@ from collections import Counter, namedtuple
 import pokemonterminal
 
 
-MAX_ID = 719  # Also total pokemon
+MAX_ID = 809  # Also total pokemon
 SCRIPT_DIR = os.path.dirname(os.path.realpath(pokemonterminal.__file__))
 
 region_info = namedtuple('region_info', 'start end first last size')
@@ -24,7 +24,8 @@ region_dict = {
     'hoenn': region_info(252, 386, 'Treecko', 'Deoxys', 135),
     'sinnoh': region_info(387, 493, 'Turtwig', 'Arceus', 107),
     'unova': region_info(494, 649, 'Victini', 'Genesect', 156),
-    'kalos': region_info(650, 719, 'Chespin', 'Diancie', 70)
+    'kalos': region_info(650, 721, 'Chespin', 'Volcanion', 72),
+    'alola': region_info(722, 809, 'Rowlet', 'Melmetal', 88)
 }
 
 
@@ -47,6 +48,7 @@ def get_region(db, region_name):
         'sinnoh': db.get_sinnoh,
         'unova': db.get_unova,
         'kalos': db.get_kalos,
+        'alola': db.get_alola,
         'extra': db.get_extra,
         'all': db.get_all
     }[region_name]

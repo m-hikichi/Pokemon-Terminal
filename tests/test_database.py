@@ -120,16 +120,7 @@ def test_regions():
 
 def _test_region(region_name):
     db = Database()
-    # Database unfortunately makes db.__get_region() private :-(
-    func = {
-        "kanto": db.get_kanto,
-        "johto": db.get_johto,
-        "hoenn": db.get_hoenn,
-        "sinnoh": db.get_sinnoh,
-        "unova": db.get_unova,
-        "kalos": db.get_kalos
-    }[region_name]
-    pokemon_list = func()
+    pokemon_list = get_region(db, region_name)
     region_record = region_dict[region_name]
     # make sure there are no missing pokemon
     start = region_record.start
