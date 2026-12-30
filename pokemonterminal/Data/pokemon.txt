@@ -1,4 +1,4 @@
-bulbasaur   0.692302    grass     poison
+bulbasaur   0.692295    grass     poison
 ivysaur     0.646060   grass     poison
 venusaur    0.622772     grass     poison
 charmander  0.681315   fire
@@ -12,10 +12,10 @@ metapod     0.673673   bug
 butterfree  0.406713   bug       flying
 weedle      0.529355   bug       poison
 kakuna      0.690320   bug       poison
-beedrill    0.736669   bug       poison
+beedrill    0.736712   bug       poison
 pidgey      0.409056   normal    flying
 pidgeotto   0.767320   normal    flying
-pidgeot     0.819343   normal    flying
+pidgeot     0.819302   normal    flying
 rattata     0.534447   normal
 raticate    0.471080   normal
 spearow     0.428873   normal    flying
@@ -31,119 +31,119 @@ nidorina    0.783927   poison
 nidoqueen   0.584116   poison    ground
 nidoran-m   0.502668   poison
 nidorino    0.581561   poison
-nidoking    0.528000   poison    ground
+nidoking    0.527981   poison    ground
 clefairy    0.815610   fairy
-clefable    0.847309   fairy
+clefable    0.847193   fairy
 vulpix      0.546031   fire
 ninetales   0.847078    fire
 jigglypuff  0.805297   normal    fairy
 wigglytuff  0.898102   normal    fairy
 zubat       0.500376   poison    flying
-golbat      0.504616   poison    flying
+golbat      0.504602   poison    flying
 oddish      0.457900   grass     poison
 gloom       0.502830   grass     poison
 vileplume   0.425587   grass     poison
 paras       0.786384   bug       grass
 parasect    0.599989   bug       grass
 venonat     0.401578    bug       poison
-venomoth    0.837299   bug       poison
-diglett     0.578329   ground
-dugtrio     0.520935   ground
-meowth      0.881135    normal
+venomoth    0.837204   bug       poison
+diglett     0.578406   ground
+dugtrio     0.521030   ground
+meowth      0.881129    normal
 persian     0.840949   normal
-psyduck     0.785784   water
+psyduck     0.785777   water
 golduck     0.611340   water
-mankey      0.872264   fighting
-primeape    0.839183    fighting
+mankey      0.872148   fighting
+primeape    0.839259    fighting
 growlithe   0.658400    fire
 arcanine    0.805216   fire
 poliwag     0.556020   water
 poliwhirl   0.502756   water
-poliwrath   0.501854   water     fighting
+poliwrath   0.501832   water     fighting
 abra        0.779210    psychic
 kadabra     0.774925   psychic
-alakazam    0.766549   psychic
-machop      0.723454   fighting
+alakazam    0.766544   psychic
+machop      0.723425   fighting
 machoke     0.660169   fighting
-machamp     0.659680   fighting
+machamp     0.659675   fighting
 bellsprout  0.852152   grass     poison
 weepinbell  0.840056   grass     poison
-victreebel  0.864748    grass     poison
-tentacool   0.670560   water     poison
-tentacruel  0.181846  water     poison
+victreebel  0.864732    grass     poison
+tentacool   0.670550   water     poison
+tentacruel  0.181826  water     poison
 geodude     0.677929   rock      ground
-graveler    0.736989   rock      ground
+graveler    0.736987   rock      ground
 golem       0.658581   rock      ground
 ponyta      0.904138   fire
 rapidash    0.875137     fire
-slowpoke    0.679727    water     psychic
-slowbro     0.685490   water     psychic
-magnemite   0.783790   electric  steel
-magneton    0.850607   electric  steel
+slowpoke    0.679713    water     psychic
+slowbro     0.685484   water     psychic
+magnemite   0.783775   electric  steel
+magneton    0.850592   electric  steel
 farfetch'd  0.572891   normal    flying
 doduo       0.597826   normal    flying
-dodrio      0.598674    normal    flying
+dodrio      0.598661    normal    flying
 seel        0.888332   water
 dewgong     0.916916   water     ice
-grimer      0.571856   poison
-muk         0.574973   poison
-shellder    0.596344   water
-cloyster    0.545768   water     ice
-gastly      0.470296    ghost     poison
-haunter     0.425306   ghost     poison
-gengar      0.485308   ghost     poison
-onix        0.683513   rock      ground
+grimer      0.571848   poison
+muk         0.574966   poison
+shellder    0.596331   water
+cloyster    0.545747   water     ice
+gastly      0.470243    ghost     poison
+haunter     0.425284   ghost     poison
+gengar      0.485290   ghost     poison
+onix        0.683496   rock      ground
 drowzee     0.715509   psychic
 hypno       0.803160   psychic
-krabby      0.851679   water
-kingler     0.845850   water
-voltorb     0.612170   electric
-electrode   0.892633    electric
-exeggcute   0.858041   grass     psychic
-exeggutor   0.699958   grass     psychic
+krabby      0.851660   water
+kingler     0.845837   water
+voltorb     0.612129   electric
+electrode   0.892575    electric
+exeggcute   0.857944   grass     psychic
+exeggutor   0.699953   grass     psychic
 cubone      0.688314   ground
-marowak     0.639172   ground
+marowak     0.639168   ground
 hitmonlee   0.659592   fighting
 hitmonchan  0.660916   fighting
 lickitung   0.717061   normal
-koffing     0.619083    poison
-weezing     0.631369   poison
+koffing     0.619062    poison
+weezing     0.631361   poison
 rhyhorn     0.594330   ground    rock
 rhydon      0.598310   ground    rock
 chansey     0.808688   normal
-tangela     0.553392   grass
-kangaskhan  0.566285    normal
+tangela     0.553361   grass
+kangaskhan  0.566283    normal
 horsea      0.732255   water
 seadra      0.722829   water
-goldeen     0.916936   water
+goldeen     0.916966   water
 seaking     0.550517   water
 staryu      0.560603   water
 starmie     0.602801   water     psychic
 mr.mime     0.894105   psychic   fairy
-scyther     0.726434   bug       flying
-jynx        0.522591   ice       psychic
-electabuzz  0.794524     electric
+scyther     0.726428   bug       flying
+jynx        0.522586   ice       psychic
+electabuzz  0.794607     electric
 magmar      0.648768   fire
-pinsir      0.642596   bug
-tauros      0.630530   normal
-magikarp    0.551598   water
+pinsir      0.642578   bug
+tauros      0.630624   normal
+magikarp    0.551591   water
 gyarados    0.492496   water     flying
-lapras      0.618489   water     ice
-ditto       0.704270   normal
+lapras      0.618518   water     ice
+ditto       0.704251   normal
 eevee       0.556370    normal
 vaporeon    0.710302   water
 jolteon     0.805321   electric
 flareon     0.555049   fire
-porygon     0.483814    normal
+porygon     0.483666    normal
 omanyte     0.692795   rock      water
 omastar     0.716124   rock      water
 kabuto      0.079503  rock      water
-kabutops    0.519891   rock      water
-aerodactyl  0.591908   rock      flying
+kabutops    0.519860   rock      water
+aerodactyl  0.591901   rock      flying
 snorlax     0.552649    normal
 articuno    0.652926   ice       flying
 zapdos      0.799214   electric  flying
-moltres     0.784337    fire      flying
+moltres     0.784284    fire      flying
 dratini     0.712489    dragon
 dragonair   0.641015   dragon
 dragonite   0.714125   dragon    flying
@@ -151,95 +151,95 @@ mewtwo      0.827065   psychic
 mew         0.799867   psychic
 chikorita   0.823900   grass
 bayleef     0.858063   grass
-meganium    0.770686   grass
+meganium    0.770696   grass
 cyndaquil   0.813455   fire
 quilava     0.844989   fire
-typhlosion  0.844015   fire
+typhlosion  0.843995   fire
 totodile    0.624076   water
 croconaw    0.682922   water
 feraligatr  0.687720   water
-sentret     0.535373   normal
+sentret     0.535336   normal
 furret      0.807369   normal
 hoothoot    0.692452   normal    flying
 noctowl     0.534038    normal    flying
 ledyba      0.575692   bug       flying
 ledian      0.394163   bug       flying
 spinarak    0.734952   bug       poison
-ariados     0.386580   bug       poison
+ariados     0.386786   bug       poison
 crobat      0.456167   poison    flying
 chinchou    0.455493   water     electric
-lanturn     0.498098   water     electric
+lanturn     0.498150   water     electric
 pichu       0.859849   electric
-cleffa      0.808854   fairy
+cleffa      0.808973   fairy
 igglybuff   0.865735   normal    fairy
-togepi      0.894473   fairy
-togetic     0.914681   fairy     flying
+togepi      0.894719   fairy
+togetic     0.914726   fairy     flying
 natu        0.651148   psychic   flying
 xatu        0.659983   psychic   flying
 mareep      0.787237   electric
 flaaffy     0.679093   electric
-ampharos    0.776076   electric
+ampharos    0.775965   electric
 bellossom   0.684930   grass
 marill      0.604687      water     fairy
 azumarill   0.536588   water     fairy
-sudowoodo   0.519634   rock
-politoed    0.678584    water
+sudowoodo   0.519594   rock
+politoed    0.678821    water
 hoppip      0.635267     grass     flying
-skiploom    0.667665   grass     flying
-jumpluff    0.555756   grass     flying
+skiploom    0.667749   grass     flying
+jumpluff    0.555826   grass     flying
 aipom       0.521313   normal
 sunkern     0.769953   grass
 sunflora    0.789453   grass
 yanma       0.442421   bug       flying
 wooper      0.726740   water     ground
-quagsire    0.711993   water     ground
-espeon      0.733976   psychic
-umbreon     0.263764   dark
+quagsire    0.711934   water     ground
+espeon      0.734140   psychic
+umbreon     0.263801   dark
 murkrow     0.272595   dark      flying
-slowking    0.663750   water     psychic
-misdreavus  0.458129   ghost
-unown       0.347398   psychic
-wobbuffet   0.612840   psychic
+slowking    0.663740   water     psychic
+misdreavus  0.458185   ghost
+unown       0.347505   psychic
+wobbuffet   0.612674   psychic
 girafarig   0.664995   normal    psychic
 pineco      0.552656   bug
 forretress  0.784521   bug       steel
 dunsparce   0.865684   normal
-gligar      0.591838   ground    flying
+gligar      0.591804   ground    flying
 steelix     0.539612    steel     ground
 snubbull    0.620509   fairy
-granbull    0.731247   fairy
-qwilfish    0.753825   water     poison
-scizor      0.389444   bug       steel
-shuckle     0.364367      bug       rock
-heracross   0.432217   bug       fighting
+granbull    0.731240   fairy
+qwilfish    0.753779   water     poison
+scizor      0.389426   bug       steel
+shuckle     0.364297      bug       rock
+heracross   0.432247   bug       fighting
 sneasel     0.478873   dark      ice
 teddiursa   0.605488   normal
-ursaring    0.453017   normal
-slugma      0.501415   fire
-magcargo    0.457689   fire      rock
+ursaring    0.453014   normal
+slugma      0.501398   fire
+magcargo    0.457656   fire      rock
 swinub      0.534482   ice       ground
 piloswine   0.535802   ice       ground
-corsola     0.650222   water     rock
+corsola     0.650265   water     rock
 remoraid    0.754569   water
-octillery   0.437931   water
+octillery   0.437918   water
 delibird    0.410085   ice       flying
 mantine     0.679510   water     flying
 skarmory    0.770853    steel     flying
 houndour    0.288656   dark      fire
 houndoom    0.275689   dark      fire
 kingdra     0.612148   water     dragon
-phanpy      0.725941   ground
+phanpy      0.726079   ground
 donphan     0.740030   ground
-porygon2    0.477406   normal
-stantler    0.593092   normal
+porygon2    0.477457   normal
+stantler    0.593058   normal
 smeargle    0.837915   normal
 tyrogue     0.730591   fighting
 hitmontop   0.575659   fighting
 smoochum    0.536320   ice       psychic
-elekid      0.833732   electric
+elekid      0.833726   electric
 magby       0.558264    fire
 miltank     0.746475   normal
-blissey     0.708567   normal
+blissey     0.708558   normal
 raikou      0.763978   electric
 entei       0.302555   fire
 suicune     0.660926   water
@@ -248,36 +248,36 @@ pupitar     0.648743   rock      ground
 tyranitar   0.653797   rock      dark
 lugia       0.916300   psychic   flying
 ho-oh       0.417980   fire      flying
-celebi      0.872705   psychic   grass
-treecko     0.800575   grass
+celebi      0.871554   psychic   grass
+treecko     0.800598   grass
 grovyle     0.652388   grass
 sceptile    0.693960     grass
 torchic     0.649643   fire
-combusken   0.576562   fire      fighting
+combusken   0.576578   fire      fighting
 blaziken    0.424192   fire      fighting
 mudkip      0.630182   water
-marshtomp   0.732245    water     ground
+marshtomp   0.732266    water     ground
 swampert    0.659549   water     ground
 poochyena   0.753378   dark
 mightyena   0.759389   dark
 zigzagoon   0.867625   normal
 linoone     0.845757   normal
 wurmple     0.896847   bug
-silcoon     0.953659    bug
-beautifly   0.336514   bug       flying
+silcoon     0.953583    bug
+beautifly   0.336562   bug       flying
 cascoon     0.854239   bug
 dustox      0.655005   bug       poison
 lotad       0.532323   water     grass
-lombre      0.666430   water     grass
+lombre      0.666421   water     grass
 ludicolo    0.869732   water     grass
 seedot      0.555364   grass
-nuzleaf     0.641493   grass     dark
+nuzleaf     0.641484   grass     dark
 shiftry     0.569927    grass     dark
 taillow     0.363382    normal    flying
 swellow     0.258334   normal    flying
-wingull     0.973674   water     flying
+wingull     0.973626   water     flying
 pelipper    0.949848   water     flying
-ralts       0.935327   psychic   fairy
+ralts       0.935319   psychic   fairy
 kirlia      0.967658   psychic   fairy
 gardevoir   0.749138   psychic   fairy
 surskit     0.764814   bug       water
@@ -285,19 +285,19 @@ masquerain  0.932269   bug       flying
 shroomish   0.815654   grass
 breloom     0.846598    grass     fighting
 slakoth     0.841783    normal
-vigoroth    0.937630   normal
-slaking     0.371904   normal
-nincada     0.954096   bug       ground
+vigoroth    0.937659   normal
+slaking     0.371934   normal
+nincada     0.954013   bug       ground
 ninjask     0.257877   bug       flying
 shedinja    0.694747   bug       ghost
-whismur     0.805493   normal
-loudred     0.604660   normal
+whismur     0.805177   normal
+loudred     0.604633   normal
 exploud     0.662550   normal
 makuhita    0.848493   fighting
-hariyama    0.867120   fighting
+hariyama    0.866985   fighting
 azurill     0.616335   normal    fairy
 nosepass    0.436377   rock
-skitty      0.818061   normal
+skitty      0.818060   normal
 delcatty    0.879898   normal
 sableye     0.463545   dark      ghost
 mawile      0.343799   steel     fairy
@@ -311,41 +311,41 @@ manectric   0.651132   electric
 plusle      0.893833    electric
 minun       0.909851   electric
 volbeat     0.693966   bug
-illumise    0.772032    bug
+illumise    0.771998    bug
 roselia     0.852175    grass     poison
 gulpin      0.718380   poison
 swalot      0.585287   poison
 carvanha    0.346197    water     dark
-sharpedo    0.790676   water     dark
-wailmer     0.421891   water
-wailord     0.448101    water
-numel       0.843507   fire      ground
-camerupt    0.618523   fire      ground
+sharpedo    0.790700   water     dark
+wailmer     0.421881   water
+wailord     0.448091    water
+numel       0.843327   fire      ground
+camerupt    0.618495   fire      ground
 torkoal     0.655915   fire
 spoink      0.644771   psychic
 grumpig     0.707798     psychic
 spinda      0.841997   normal
 trapinch    0.642474   ground
-vibrava     0.819153   ground    dragon
-flygon      0.792539   ground    dragon
-cacnea      0.757685   grass
-cacturne    0.803126   grass     dark
+vibrava     0.819222   ground    dragon
+flygon      0.792571   ground    dragon
+cacnea      0.757702   grass
+cacturne    0.803115   grass     dark
 swablu      0.750703   normal    flying
-altaria     0.963795   dragon    flying
+altaria     0.963815   dragon    flying
 zangoose    0.977839   normal
 seviper     0.367771   poison
 lunatone    0.740646   rock      psychic
 solrock     0.527246   rock      psychic
-barboach    0.785897   water     ground
-whiscash    0.253949   water     ground
-corphish    0.566975   water
+barboach    0.785873   water     ground
+whiscash    0.253930   water     ground
+corphish    0.566955   water
 crawdaunt   0.432531   water     dark
 baltoy      0.769300   ground    psychic
-claydol     0.287074   ground    psychic
+claydol     0.287045   ground    psychic
 lileep      0.656171   rock      grass
 cradily     0.730981   rock      grass
-anorith     0.714582    rock      bug
-armaldo     0.638735   rock      bug
+anorith     0.714792    rock      bug
+armaldo     0.638720   rock      bug
 feebas      0.747572   water
 milotic     0.882739   water
 castform    0.826912   normal
@@ -355,23 +355,23 @@ banette     0.560320   ghost
 duskull     0.601648   ghost
 dusclops    0.740169    ghost
 tropius     0.622201   grass     flying
-chimecho    0.922640   psychic
+chimecho    0.922642   psychic
 absol       0.955967   dark
 wynaut      0.716992   psychic
 snorunt     0.317799    ice
-glalie      0.835184   ice
+glalie      0.835116   ice
 spheal      0.658650   ice       water
-sealeo      0.702289   ice       water
+sealeo      0.702340   ice       water
 walrein     0.619063    ice       water
 clamperl    0.722981   water
-huntail     0.727174   water
+huntail     0.727159   water
 gorebyss    0.759736   water
 relicanth   0.370752   water     rock
 luvdisc     0.611778   water
 bagon       0.699833   dragon
-shelgon     0.898835    dragon
+shelgon     0.898796    dragon
 salamence   0.636299   dragon    flying
-beldum      0.588468   steel     psychic
+beldum      0.588497   steel     psychic
 metang      0.596378   steel     psychic
 metagross   0.588700    steel     psychic
 regirock    0.802035   rock
@@ -391,13 +391,13 @@ chimchar    0.534107   fire
 monferno    0.605682   fire      fighting
 infernape   0.939374   fire      fighting
 piplup      0.744188   water
-prinplup    0.357718   water
+prinplup    0.357668   water
 empoleon    0.210002   water     steel
 starly      0.287141    normal    flying
 staravia    0.289121   normal    flying
 staraptor   0.400725   normal    flying
 bidoof      0.506165   normal
-bibarel     0.539093   normal    water
+bibarel     0.539086   normal    water
 kricketot   0.468423   bug
 kricketune  0.475166   bug
 shinx       0.640353   electric
@@ -407,59 +407,59 @@ budew       0.679528   grass     poison
 roserade    0.767081   grass     poison
 cranidos    0.333709    rock
 rampardos   0.362620   rock
-shieldon    0.754978   rock      steel
+shieldon    0.755144   rock      steel
 bastiodon   0.762615   rock      steel
-burmy       0.526819   bug
-wormadam    0.550000   bug       grass
-mothim      0.299228   bug       flying
+burmy       0.526813   bug
+wormadam    0.549986   bug       grass
+mothim      0.299220   bug       flying
 combee      0.732432   bug       flying
-vespiquen   0.701002    bug       flying
+vespiquen   0.701042    bug       flying
 pachirisu   0.936354   electric
 buizel      0.592511   water
 floatzel    0.567970   water
 cherubi     0.489496   grass
 cherrim     0.521788   grass
-shellos     0.892198    water
+shellos     0.892310    water
 gastrodon   0.460183   water     ground
 ambipom     0.495159   normal
 drifloon    0.529482   ghost     flying
 drifblim    0.476324   ghost     flying
 buneary     0.505400   normal
-lopunny     0.508093    normal
+lopunny     0.508025    normal
 mismagius   0.419889   ghost
 honchkrow   0.289809   dark      flying
 glameow     0.567306   normal
 purugly     0.570393   normal
 chingling   0.771556   psychic
-stunky      0.315537   poison    dark
-skuntank    0.325363    poison    dark
+stunky      0.315525   poison    dark
+skuntank    0.325357    poison    dark
 bronzor     0.497097    steel     psychic
 bronzong    0.665135   steel     psychic
 bonsly      0.594982   rock
 mimejr      0.828808   psychic   fairy
 happiny     0.816993   normal
-chatot      0.471928    normal    flying
+chatot      0.471956    normal    flying
 spiritomb   0.672939    ghost     dark
-gible       0.514331   dragon    ground
-gabite      0.463564   dragon    ground
+gible       0.514448   dragon    ground
+gabite      0.463556   dragon    ground
 garchomp    0.399576   dragon    ground
-munchlax    0.488607   normal
+munchlax    0.488589   normal
 riolu       0.569431   fighting
 lucario     0.586705   fighting  steel
-hippopotas  0.699607   ground
+hippopotas  0.699551   ground
 hippowdon   0.602015   ground
-skorupi     0.540539   poison    bug
-drapion     0.528688   poison    dark
+skorupi     0.540488   poison    bug
+drapion     0.528678   poison    dark
 croagunk    0.476354   poison    fighting
 toxicroak   0.517805    poison    fighting
-carnivine   0.743881   grass
-finneon     0.285997   water
-lumineon    0.317409   water
+carnivine   0.743867   grass
+finneon     0.286092   water
+lumineon    0.317458   water
 mantyke     0.747530   water     flying
 snover      0.957897    grass     ice
-abomasnow   0.963680   grass     ice
+abomasnow   0.963677   grass     ice
 weavile     0.477726   dark      ice
-magnezone   0.729107    electric  steel
+magnezone   0.729097    electric  steel
 lickilicky  0.565523   normal
 rhyperior   0.461384   ground    rock
 tangrowth   0.523499   grass
@@ -468,56 +468,56 @@ magmortar   0.434255   fire
 togekiss    0.868184   fairy     flying
 yanmega     0.424649    bug       flying
 leafeon     0.859217   grass
-glaceon     0.813656   ice
+glaceon     0.813632   ice
 gliscor     0.607653   ground    flying
-mamoswine   0.460721   ice       ground
+mamoswine   0.460712   ice       ground
 porygon-z   0.426982   normal
 gallade     0.422078   psychic   fighting
-probopass   0.474678   rock      steel
+probopass   0.474695   rock      steel
 dusknoir    0.673036   ghost
 froslass    0.919293   ice       ghost
 rotom       0.587032   electric  ghost
 uxie        0.786352    psychic
-mesprit     0.778501   psychic
-azelf       0.715409   psychic
+mesprit     0.778504   psychic
+azelf       0.715403   psychic
 dialga      0.368899   steel     dragon
 palkia      0.842393   water     dragon
-heatran     0.292089   fire      steel
+heatran     0.292031   fire      steel
 regigigas   0.874788   normal
 giratina    0.276480   ghost     dragon
 cresselia   0.713352   psychic
 phione      0.644709   water
 manaphy     0.681724   water
 darkrai     0.261042   dark
-shaymin     0.895497   grass
+shaymin     0.895515   grass
 arceus      0.848522   normal
-victini     0.866765   psychic   fire
+victini     0.867378   psychic   fire
 snivy       0.598407   grass
-servine     0.591697   grass
+servine     0.591705   grass
 serperior   0.714250   grass
 tepig       0.580295   fire
 pignite     0.543940   fire   fighting
-emboar      0.354031   fire   fighting
+emboar      0.354029   fire   fighting
 oshawott    0.925843   water
-dewott      0.723946   water
+dewott      0.724019   water
 samurott    0.412737   water
 patrat      0.550116   normal
 watchog     0.305694   normal
 lillipup    0.614946   normal
-herdier     0.596629   normal
+herdier     0.596678   normal
 stoutland   0.318220   normal
-purrloin    0.425740    dark
+purrloin    0.425811    dark
 liepard     0.384157   dark
 pansage     0.682390   grass
 simisage    0.585322   grass
 pansear     0.533107   fire
 simisear    0.521278   fire
-panpour     0.681522   water
-simipour    0.635487   water
-munna       0.800571   psychic
+panpour     0.681487   water
+simipour    0.635459   water
+munna       0.800775   psychic
 musharna    0.596477   psychic
-pidove      0.779423   normal   flying
-tranquill   0.777408   normal   flying
+pidove      0.779477   normal   flying
+tranquill   0.777414   normal   flying
 unfezant    0.574684   normal   flying
 blitzle     0.304323   electric
 zebstrika   0.282529   electric
@@ -525,13 +525,13 @@ roggenrola  0.253100   rock
 boldore     0.252333   rock
 gigalith    0.277310   rock
 woobat      0.759590   psychic   flying
-swoobat     0.726923   psychic   flying
-drilbur     0.330038   ground
+swoobat     0.726950   psychic   flying
+drilbur     0.330008   ground
 excadrill   0.295034   ground   steel
 audino      0.857092   normal
 timburr     0.678165   fighting
 gurdurr     0.679406   fighting
-conkeldurr  0.547412   fighting
+conkeldurr  0.547401   fighting
 tympole     0.225616   water
 palpitoad   0.476646   water   ground
 seismitoad  0.423158   water   ground
@@ -539,83 +539,83 @@ throh       0.494381   fighting
 sawk        0.486228   fighting
 sewaddle    0.639770   bug   grass
 swadloon    0.664993   bug   grass
-leavanny    0.657875   bug   grass
+leavanny    0.657894   bug   grass
 venipede    0.409441   bug   poison
 whirlipede  0.545012   bug   poison
 scolipede   0.368162   bug   poison
-cottonee    0.852208   grass   fairy
-whimsicott  0.562380   grass   fairy
-petilil     0.804961   grass
-lilligant   0.748490   grass
-basculin    0.580176    water
+cottonee    0.852455   grass   fairy
+whimsicott  0.562460   grass   fairy
+petilil     0.805024   grass
+lilligant   0.748484   grass
+basculin    0.580163    water
 sandile     0.626448   ground   dark
-krokorok    0.616474   ground   dark
-krookodile  0.442473   ground   dark
-darumaka    0.440453    fire
+krokorok    0.616554   ground   dark
+krookodile  0.442493   ground   dark
+darumaka    0.440442    fire
 darmanitan  0.358020   fire
 maractus    0.669879   grass
 dwebble     0.575374   bug   rock
 crustle     0.496877   bug   rock
-scraggy     0.882450   dark   fighting
-scrafty     0.635239   dark   fighting
+scraggy     0.882500   dark   fighting
+scrafty     0.635223   dark   fighting
 sigilyph    0.715195    psychic   flying
-yamask      0.266268   ghost
-cofagrigus  0.737193   ghost
+yamask      0.266191   ghost
+cofagrigus  0.737190   ghost
 tirtouga    0.599973   water   rock
 carracosta  0.564584   water   rock
-archen      0.782629   rock   flying
-archeops    0.758418   rock   flying
-trubbish    0.454488   poison
-garbodor    0.423580   poison
-zorua       0.359257   dark
+archen      0.782431   rock   flying
+archeops    0.758396   rock   flying
+trubbish    0.454470   poison
+garbodor    0.423577   poison
+zorua       0.359292   dark
 zoroark     0.305730   dark
-minccino    0.794083   normal
-cinccino    0.799250   normal
-gothita     0.309465   psychic
-gothorita   0.224403   psychic
-gothitelle  0.225573    psychic
+minccino    0.794544   normal
+cinccino    0.799613   normal
+gothita     0.309604   psychic
+gothorita   0.224434   psychic
+gothitelle  0.225574    psychic
 solosis     0.850329   psychic
 duosion     0.830633   psychic
 reuniclus   0.858607   psychic
-ducklett    0.788478   water   flying
+ducklett    0.788470   water   flying
 swanna      0.932995   water   flying
 vanillite   0.783003   ice
 vanillish   0.630959   ice
 vanilluxe   0.632394   ice
-deerling    0.886911   normal   grass
+deerling    0.887041   normal   grass
 sawsbuck    0.313315   normal   grass
 emolga      0.922566   electric   flying
 karrablast  0.448378   bug
 escavalier  0.697355   bug   steel
-foongus     0.441799     grass   poison
+foongus     0.441265     grass   poison
 amoonguss   0.732954   grass   poison
-frillish    0.844559   water   ghost
-jellicent   0.535905   water   ghost
+frillish    0.844550   water   ghost
+jellicent   0.535891   water   ghost
 alomomola   0.560620   water
-joltik      0.786727    bug   electric
-galvantula  0.811316    bug   electric
+joltik      0.787292    bug   electric
+galvantula  0.811563    bug   electric
 ferroseed   0.742102   grass   steel
 ferrothorn  0.589118   grass   steel
-klink       0.763492   steel
+klink       0.763145   steel
 klang       0.761957    steel
-klinklang   0.730089    steel
+klinklang   0.730028    steel
 tynamo      0.790374   electric
-eelektrik   0.389762   electric
+eelektrik   0.389749   electric
 eelektross  0.399313   electric
-elgyem      0.750512   psychic
+elgyem      0.750586   psychic
 beheeyem    0.622269   psychic
 litwick     0.920192    ghost   fire
 lampent     0.213145    ghost   fire
 chandelure  0.246066   ghost   fire
-axew        0.553582   dragon
+axew        0.553803   dragon
 fraxure     0.461573   dragon
 haxorus     0.536022   dragon
-cubchoo     0.960697   ice
+cubchoo     0.961067   ice
 beartic     0.924803   ice
 cryogonal   0.829422   ice
-shelmet     0.564241   bug
-accelgor    0.535905   bug
-stunfisk    0.605731   ground   electric
+shelmet     0.564034   bug
+accelgor    0.535891   bug
+stunfisk    0.605716   ground   electric
 mienfoo     0.884236   fighting
 mienshao    0.855698   fighting
 druddigon   0.330168   dragon
@@ -628,24 +628,24 @@ rufflet     0.542188    normal   flying
 braviary    0.339469   normal   flying
 vullaby     0.281006   dark   flying
 mandibuzz   0.331838   dark   flying
-heatmor     0.517797   fire
+heatmor     0.517790   fire
 durant      0.267320   bug   steel
 deino       0.309724   dark   dragon
 zweilous    0.309166   dark   dragon
 hydreigon   0.317580   dark   dragon
-larvesta    0.896716   bug   fire
+larvesta    0.896707   bug   fire
 volcarona   0.893153   bug   fire
-cobalion    0.515156   steel   fighting
-terrakion   0.648788   rock   fighting
+cobalion    0.515109   steel   fighting
+terrakion   0.648779   rock   fighting
 virizion    0.729810   grass   fighting
 tornadus    0.800372   flying
 thundurus   0.815330   electric   flying
-reshiram    0.925827   dragon   fire
+reshiram    0.925823   dragon   fire
 zekrom      0.242224   dragon   electric
 landorus    0.846355   ground   flying
 kyurem      0.333075   dragon   ice
 keldeo      0.900039   water   fighting
-meloetta    0.959016   normal   psychic
+meloetta    0.959272   normal   psychic
 genesect    0.465921   bug   steel
 chespin     0.664373   grass
 quilladin   0.679432   grass
@@ -662,10 +662,10 @@ fletchling  0.762834    normal   flying
 fletchinder 0.510604   fire   flying
 talonflame  0.493794   fire   flying
 scatterbug  0.345459   bug
-spewpa      0.934779   bug
+spewpa      0.934880   bug
 vivillon    0.814856   bug   flying
 litleo      0.300519   fire   normal
-pyroar      0.269146   fire   normal
+pyroar      0.269136   fire   normal
 flabebe     0.882312   fairy
 floette     0.932024   fairy
 florges     0.470411   fairy
@@ -674,18 +674,18 @@ gogoat      0.507401   grass
 pancham     0.439675   fighting
 pangoro     0.384919   fighting   dark
 furfrou     0.906995    normal
-espurr      0.622523   psychic
-meowstic    0.342003   psychic
-honedge     0.542693   steel   ghost
+espurr      0.622625   psychic
+meowstic    0.342051   psychic
+honedge     0.542637   steel   ghost
 doublade    0.641751   steel   ghost
-aegislash   0.778182   steel   ghost
-spritzee    0.611450   fairy
+aegislash   0.778176   steel   ghost
+spritzee    0.611910   fairy
 aromatisse  0.478515   fairy
 swirlix     0.972946   fairy
 slurpuff    0.940232   fairy
 inkay       0.620659   dark   psychic
 malamar     0.408914   dark   psychic
-binacle     0.830090   rock   water
+binacle     0.830051   rock   water
 barbaracle  0.863964   rock   water
 skrelp      0.372725    poison   water
 dragalge    0.381353   poison   dragon
@@ -693,14 +693,14 @@ clauncher   0.736474   water
 clawitzer   0.798891   water
 helioptile  0.850536   electric   normal
 heliolisk   0.847467   electric   normal
-tyrunt      0.436249   rock   dragon
+tyrunt      0.436280   rock   dragon
 tyrantrum   0.397688   rock   dragon
-amaura      0.758786   rock   ice
+amaura      0.759040   rock   ice
 aurorus     0.576811   rock   ice
-sylveon     0.971530   fairy
+sylveon     0.971628   fairy
 hawlucha    0.941838   fighting   flying
 dedenne     0.614839   electric   fairy
-carbink     0.635571    rock   fairy
+carbink     0.635710    rock   fairy
 goomy       0.851679   dragon
 sliggoo     0.797865   dragon
 goodra      0.815759   dragon
@@ -711,12 +711,12 @@ pumpkaboo   0.336570   ghost   grass
 gourgeist   0.341270   ghost   grass
 bergmite    0.875295   ice
 avalugg     0.939096   ice
-noibat      0.322930   flying   dragon
+noibat      0.322988   flying   dragon
 noivern     0.267956   flying   dragon
 xerneas     0.278368   fairy
 yveltal     0.221896   dark   flying
 zygarde     0.274531   dragon   ground
-diancie     0.605994   rock   fairy
+diancie     0.606036   rock   fairy
 hoopa       0.727653   psychic   ghost
 volcanion   0.252544   fire   water
 rowlet      0.777085   grass   flying
@@ -731,16 +731,16 @@ primarina   0.969865   water   fairy
 pikipek     0.290505   normal   flying
 trumbeak    0.278292   normal   flying
 toucannon   0.243025   normal   flying
-yungoos     0.561072   normal
+yungoos     0.561258   normal
 gumshoos    0.491076   normal
 grubbin     0.405587   bug
 charjabug   0.548461   bug   electric
 vikavolt    0.297635   bug   electric
-crabrawler  0.414354   fighting
+crabrawler  0.414328   fighting
 crabominable 0.947029   fighting   ice
 oricorio    0.412516   fire   flying
-cutiefly    0.842636   bug   fairy
-ribombee    0.459998   bug   fairy
+cutiefly    0.842804   bug   fairy
+ribombee    0.460267   bug   fairy
 rockruff    0.714403   rock
 lycanroc    0.733580   rock
 wishiwashi  0.962196   water
@@ -750,26 +750,26 @@ mudbray     0.462677   ground
 mudsdale    0.267181   ground
 dewpider    0.583615   water   bug
 araquanid   0.541612   water   bug
-fomantis    0.542700   grass
-lurantis    0.950604   grass
+fomantis    0.542942   grass
+lurantis    0.950662   grass
 morelull    0.959282   grass   fairy
-shiinotic   0.972377   grass   fairy
+shiinotic   0.972075   grass   fairy
 salandit    0.234576   poison   fire
 salazzle    0.295016   poison   fire
-stufful     0.404820   normal   fighting
-bewear      0.244903   normal   fighting
+stufful     0.405087   normal   fighting
+bewear      0.244980   normal   fighting
 bounsweet   0.468766   grass
 steenee     0.963467   grass
 tsareena    0.398499   grass
-comfey      0.820929   fairy
-oranguru    0.919700   normal   psychic
+comfey      0.820892   fairy
+oranguru    0.919688   normal   psychic
 passimian   0.317827   fighting
 wimpod      0.475890   bug   water
 golisopod   0.836577   bug   water
 sandygast   0.790171   ghost   ground
-palossand   0.754058   ghost   ground
+palossand   0.753816   ghost   ground
 pyukumuku   0.267915   water
-type-null   0.262323   normal
+type-null   0.262272   normal
 silvally    0.606023   normal
 minior      0.518902   rock   flying
 komala      0.717853   normal
@@ -777,7 +777,7 @@ turtonator  0.458012   fire   dragon
 togedemaru  0.968440   electric   steel
 mimikyu     0.772972   ghost   fairy
 bruxish     0.816360   water   psychic
-drampa      0.905851   normal   dragon
+drampa      0.905837   normal   dragon
 dhelmise    0.273307   ghost   grass
 jangmo-o    0.835682   dragon
 hakamo-o    0.723789   dragon   fighting
@@ -802,7 +802,7 @@ magearna    0.875189   steel   fairy
 marshadow   0.191100   fighting   ghost
 poipole     0.275283   poison
 naganadel   0.217444   poison   dragon
-stakataka   0.145952   rock   steel
+stakataka   0.145951   rock   steel
 blacephalon 0.980417   fire   ghost
 zeraora     0.801143   electric
 meltan      0.843168   steel
