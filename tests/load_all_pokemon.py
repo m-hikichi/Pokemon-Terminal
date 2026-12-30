@@ -64,8 +64,8 @@ def make_an_extra_pokemon(filename, forms, in_ext='.jpg'):
         father = g_pokemon_dict.get(name.split('-')[0])
         if name in forms:
             _, level, primary, secondary = forms[name]
-            return Pokemon(None, name, father.get_region(), path,
-                           primary, secondary, float(level))
+            region = 'alola' if name.endswith('-alola') else father.get_region()
+            return Pokemon(None, name, region, path, primary, secondary, float(level))
         if father:
             return Pokemon(None, name,
                            father.get_region(), path,

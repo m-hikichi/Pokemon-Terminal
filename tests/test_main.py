@@ -91,6 +91,54 @@ def test_japanese_form_preview(shown, capsys):
     assert not shown
 
 
+def test_alolan_forms_and_cherrim(shown, capsys):
+    for base, alternate, image, types in (
+        ('ニャース', 'アローラニャース', 'meowth-alola', ('あく',)),
+        ('ガラガラ', 'アローラガラガラ', 'marowak-alola', ('ほのお', 'ゴースト')),
+        ('チェリム', 'チェリム（ポジフォルム）', 'cherrim-sunshine', ('くさ',)),
+    ):
+        original = db.get_pokemon(base)
+        main([base])
+        assert Path(shown[-1]).stem == original.get_id()
+        main([alternate])
+        assert Path(shown[-1]).stem == image
+        for args in ([base, '-e'], [original.get_id(), '--extras'], ['-n', base, '-e']):
+            main(args)
+            assert Path(shown[-1]).stem == image
+        for t in types:
+            main([base, '-e', '-t', t, '-dr'])
+            assert [p.get_name() for p in Filter.filtered_list] == [image]
+    assert 'チェリム（ポジフォルム）' in capsys.readouterr().out
+    main(['-r', 'alola', '-e', '-dr'])
+    assert sum(p.get_name().endswith('-alola') for p in Filter.filtered_list) == 18
+    main(['アローラニャース', '-ne', '-dr'])
+    assert not Filter.filtered_list
+
+
+def test_unown_alphabet(shown):
+    letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+    for letter in letters:
+        main(['アンノーン' + letter])
+        assert Path(shown[-1]).stem == 'unown-' + letter.lower()
+    main(['アンノーンＺ'])
+    assert Path(shown[-1]).stem == 'unown-z'
+    for suffix in [*letters.lower(), 'exclamation', 'question', 'a']:
+        main(['アンノーン', '-e'])
+        assert Path(shown[-1]).stem == 'unown-' + suffix
+
+
+def test_japanese_extra_names_and_new_megas(shown):
+    for form in db.get_extra():
+        japanese = db.display_name(form).split(' [')[0]
+        assert db.get_pokemon(japanese) is form
+    for args, form in ((['リザードン', '-m'], 'charizard-megax'),
+                       (['リザードン', '--mega'], 'charizard-megay'),
+                       (['シルヴァディ', '-e', '-t', 'みず'], 'silvally-water'),
+                       (['ルガルガン（たそがれのすがた）'], 'lycanroc-dusk')):
+        main(args)
+        assert Path(shown[-1]).stem == form
+
+
 def test_alternate_coast(shown):
     for name, number, species in (('カラナクシ', '422', 'shellos'), ('トリトドン', '423', 'gastrodon')):
         main([name])

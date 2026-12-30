@@ -39,7 +39,7 @@ def _next_form(base, options):
     key = base.get_id() if base else 'all'
     state = Path(folder) / 'pokemon-terminal' / f'{display}-{mode}-{key}.txt'
     forms = Filter.filtered_list
-    forms.sort(key=lambda p: p.get_name().replace('-mega-', '-mega'))
+    forms.sort(key=lambda p: p.form_order())
     count = options.mega or options.extras
     if count > 1:
         return forms[(count - 1) % len(forms)], state
