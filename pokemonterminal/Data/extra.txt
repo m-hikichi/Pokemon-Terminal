@@ -32,7 +32,7 @@ blastoise-mega 0.551358 water
 blaziken-mega 0.485162 fire fighting
 burmy-sandy 0.809798 bug
 burmy-trash 0.613483 bug
-camerupt-mega 0.558176 fire ground
+camerupt-mega 0.558161 fire ground
 castform-hail 0.706529 ice
 castform-rain 0.691889 water
 castform-sun 0.701976 fire

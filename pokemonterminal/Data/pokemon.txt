@@ -98,7 +98,7 @@ hypno       0.803160   psychic
 krabby      0.851660   water
 kingler     0.845837   water
 voltorb     0.612129   electric
-electrode   0.892575    electric
+electrode   0.892484    electric
 exeggcute   0.857944   grass     psychic
 exeggutor   0.699953   grass     psychic
 cubone      0.688314   ground
@@ -107,7 +107,7 @@ hitmonlee   0.659592   fighting
 hitmonchan  0.660916   fighting
 lickitung   0.717061   normal
 koffing     0.619062    poison
-weezing     0.631361   poison
+weezing     0.631355   poison
 rhyhorn     0.594330   ground    rock
 rhydon      0.598310   ground    rock
 chansey     0.808688   normal
@@ -232,7 +232,7 @@ phanpy      0.726079   ground
 donphan     0.740030   ground
 porygon2    0.477457   normal
 stantler    0.593058   normal
-smeargle    0.837915   normal
+smeargle    0.837870   normal
 tyrogue     0.730591   fighting
 hitmontop   0.575659   fighting
 smoochum    0.536320   ice       psychic
@@ -449,7 +449,7 @@ lucario     0.586705   fighting  steel
 hippopotas  0.699551   ground
 hippowdon   0.602015   ground
 skorupi     0.540488   poison    bug
-drapion     0.528678   poison    dark
+drapion     0.528668   poison    dark
 croagunk    0.476354   poison    fighting
 toxicroak   0.517805    poison    fighting
 carnivine   0.743867   grass
@@ -470,7 +470,7 @@ yanmega     0.424649    bug       flying
 leafeon     0.859217   grass
 glaceon     0.813632   ice
 gliscor     0.607653   ground    flying
-mamoswine   0.460712   ice       ground
+mamoswine   0.460697   ice       ground
 porygon-z   0.426982   normal
 gallade     0.422078   psychic   fighting
 probopass   0.474695   rock      steel
@@ -557,16 +557,16 @@ maractus    0.669879   grass
 dwebble     0.575374   bug   rock
 crustle     0.496877   bug   rock
 scraggy     0.882500   dark   fighting
-scrafty     0.635223   dark   fighting
+scrafty     0.635196   dark   fighting
 sigilyph    0.715195    psychic   flying
 yamask      0.266191   ghost
 cofagrigus  0.737190   ghost
 tirtouga    0.599973   water   rock
-carracosta  0.564584   water   rock
+carracosta  0.564579   water   rock
 archen      0.782431   rock   flying
 archeops    0.758396   rock   flying
 trubbish    0.454470   poison
-garbodor    0.423577   poison
+garbodor    0.423576   poison
 zorua       0.359292   dark
 zoroark     0.305730   dark
 minccino    0.794544   normal
