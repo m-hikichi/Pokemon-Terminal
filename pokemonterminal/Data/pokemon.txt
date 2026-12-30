@@ -296,7 +296,7 @@ exploud     0.662407   normal
 makuhita    0.848208   fighting
 hariyama    0.867004   fighting
 azurill     0.616157   normal    fairy
-nosepass    0.436491   rock
+nosepass    0.436368   rock
 skitty      0.817913   normal
 delcatty    0.879642   normal
 sableye     0.463536   dark      ghost
