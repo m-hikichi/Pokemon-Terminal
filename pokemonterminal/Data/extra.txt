@@ -1,170 +1,170 @@
-abomasnow-mega 0.728965 grass ice
-absol-mega 0.710206 dark
-aegislash-blade 0.957658 steel ghost
-aerodactyl-mega 0.612595 rock flying
-aggron-mega 0.915982 steel
+abomasnow-mega 0.728927 grass ice
+absol-mega 0.710203 dark
+aegislash-blade 0.957577 steel ghost
+aerodactyl-mega 0.612640 rock flying
+aggron-mega 0.915945 steel
 alakazam-mega 0.952959 psychic
 altaria-mega 0.935844 dragon fairy
-ampharos-mega 0.971189 electric dragon
-arceus-bug 0.872403 bug
-arceus-dark 0.869627 dark
-arceus-dragon 0.872224 dragon
-arceus-electric 0.874866 electric
-arceus-fairy 0.876441 fairy
-arceus-fighting 0.871492 fighting
-arceus-fire 0.872956 fire
-arceus-flying 0.875256 flying
-arceus-ghost 0.871439 ghost
-arceus-grass 0.873857 grass
+ampharos-mega 0.971028 electric dragon
+arceus-bug 0.872399 bug
+arceus-dark 0.869653 dark
+arceus-dragon 0.872220 dragon
+arceus-electric 0.874908 electric
+arceus-fairy 0.876432 fairy
+arceus-fighting 0.871495 fighting
+arceus-fire 0.872951 fire
+arceus-flying 0.875249 flying
+arceus-ghost 0.871437 ghost
+arceus-grass 0.873854 grass
 arceus-ground 0.874331 ground
-arceus-ice 0.875280 ice
-arceus-normal 0.848522 normal
-arceus-poison 0.871692 poison
-arceus-psychic 0.872520 psychic
-arceus-rock 0.873623 rock
-arceus-steel 0.865840 steel
-arceus-water 0.874527 water
-audino-mega 0.962677 normal fairy
+arceus-ice 0.875170 ice
+arceus-normal 0.848348 normal
+arceus-poison 0.871685 poison
+arceus-psychic 0.872512 psychic
+arceus-rock 0.873616 rock
+arceus-steel 0.865836 steel
+arceus-water 0.874520 water
+audino-mega 0.962683 normal fairy
 banette-mega 0.319045 ghost
 basculin-blue 0.583110 water
-beedrill-mega 0.758855 bug poison
+beedrill-mega 0.758870 bug poison
 blastoise-mega 0.551345 water
-blaziken-mega 0.485130 fire fighting
+blaziken-mega 0.485099 fire fighting
 burmy-sandy 0.809505 bug
 burmy-trash 0.613236 bug
-camerupt-mega 0.558161 fire ground
-castform-hail 0.706529 ice
-castform-rain 0.691889 water
-castform-sun 0.701976 fire
-charizard-megax 0.297746 fire dragon
-charizard-megay 0.588841 fire flying
+camerupt-mega 0.558212 fire ground
+castform-hail 0.706531 ice
+castform-rain 0.691553 water
+castform-sun 0.701980 fire
+charizard-megax 0.297766 fire dragon
+charizard-megay 0.588849 fire flying
 cherrim-sunshine 0.834240 grass
 darmanitan-zen 0.575042 fire psychic
-deerling-fall 0.911186 normal grass
-deerling-spring 0.887041 normal grass
-deerling-summer 0.905593 normal grass
-deerling-winter 0.904034 normal grass
-deoxys-attack 0.548270 psychic
+deerling-fall 0.911104 normal grass
+deerling-spring 0.886988 normal grass
+deerling-summer 0.905514 normal grass
+deerling-winter 0.903999 normal grass
+deoxys-attack 0.548239 psychic
 deoxys-defense 0.589647 psychic
 deoxys-speed 0.436568 psychic
-diancie-mega 0.961688 rock fairy
+diancie-mega 0.961682 rock fairy
 diglett-alola 0.386123 ground steel
-dugtrio-alola 0.410725 ground steel
+dugtrio-alola 0.410722 ground steel
 eevee-starter 0.609137 normal
-exeggutor-alola 0.499550 grass dragon
-flabebe-blue 0.871704 fairy
-flabebe-orange 0.882289 fairy
-flabebe-white 0.901657 fairy
-flabebe-yellow 0.946944 fairy
-floette-blue 0.929758 fairy
-floette-eternal 0.925486 fairy
-floette-orange 0.934845 fairy
-floette-white 0.829929 fairy
-floette-yellow 0.945260 fairy
+exeggutor-alola 0.499588 grass dragon
+flabebe-blue 0.871707 fairy
+flabebe-orange 0.882292 fairy
+flabebe-white 0.901656 fairy
+flabebe-yellow 0.946951 fairy
+floette-blue 0.929730 fairy
+floette-eternal 0.925460 fairy
+floette-orange 0.934816 fairy
+floette-white 0.829905 fairy
+floette-yellow 0.945232 fairy
 florges-blue 0.485218 fairy
 florges-orange 0.693887 fairy
-florges-white 0.499416 fairy
-florges-yellow 0.497724 fairy
-frillish-female 0.823836 water ghost
-furfrou-dandy 0.676371 normal
+florges-white 0.499418 fairy
+florges-yellow 0.497720 fairy
+frillish-female 0.823793 water ghost
+furfrou-dandy 0.676356 normal
 furfrou-debutante 0.900781 normal
-furfrou-diamond 0.879348 normal
-furfrou-heart 0.338680 normal
-furfrou-kabuki 0.338418 normal
-furfrou-la-reine 0.931045 normal
-furfrou-matron 0.531913 normal
+furfrou-diamond 0.879352 normal
+furfrou-heart 0.338684 normal
+furfrou-kabuki 0.338417 normal
+furfrou-la-reine 0.930918 normal
+furfrou-matron 0.531917 normal
 furfrou-pharaoh 0.437337 normal
-furfrou-star 0.338974 normal
-gallade-mega 0.939593 psychic fighting
-garchomp-mega 0.402637 dragon ground
-gardevoir-mega 0.962329 psychic fairy
+furfrou-star 0.338973 normal
+gallade-mega 0.939583 psychic fighting
+garchomp-mega 0.402603 dragon ground
+gardevoir-mega 0.962325 psychic fairy
 gastrodon-east 0.454794 water ground
 gastrodon-west 0.460183 water ground
-genesect-burn 0.457008 bug steel
-genesect-chill 0.463668 bug steel
-genesect-douse 0.462961 bug steel
-genesect-shock 0.458375 bug steel
-gengar-mega 0.328512 ghost poison
-geodude-alola 0.709312 rock electric
-giratina-origin 0.533310 ghost dragon
-glalie-mega 0.733400 ice
-golem-alola 0.561756 rock electric
+genesect-burn 0.457017 bug steel
+genesect-chill 0.463670 bug steel
+genesect-douse 0.462967 bug steel
+genesect-shock 0.458383 bug steel
+gengar-mega 0.328504 ghost poison
+geodude-alola 0.709048 rock electric
+giratina-origin 0.533264 ghost dragon
+glalie-mega 0.733401 ice
+golem-alola 0.561834 rock electric
 graveler-alola 0.651489 rock electric
-greninja-ash 0.378036 water dark
-grimer-alola 0.549964 poison dark
+greninja-ash 0.378038 water dark
+grimer-alola 0.549927 poison dark
 groudon-primal 0.255621 ground fire
-gyarados-mega 0.394643 water dark
+gyarados-mega 0.394661 water dark
 heracross-mega 0.338290 bug fighting
-hoopa-unbound 0.339418 psychic dark
-houndoom-mega 0.874938 dark fire
+hoopa-unbound 0.339423 psychic dark
+houndoom-mega 0.874934 dark fire
 jellicent-female 0.567666 water ghost
-kangaskhan-mega 0.679387 normal
-keldeo-resolute 0.475723 water fighting
-kyogre-primal 0.282051 water
+kangaskhan-mega 0.679406 normal
+keldeo-resolute 0.475697 water fighting
+kyogre-primal 0.282025 water
 kyurem-black 0.273314 dragon ice
-kyurem-white 0.607787 dragon ice
+kyurem-white 0.607765 dragon ice
 landorus-therian 0.922128 ground flying
 latias-mega 0.834043 dragon psychic
-latios-mega 0.826961 dragon psychic
-lopunny-mega 0.448437 normal fighting
-lucario-mega 0.516775 fighting steel
-lycanroc-dusk 0.515418 rock
-lycanroc-midnight 0.379721 rock
-magearna-original 0.934121 steel fairy
+latios-mega 0.826912 dragon psychic
+lopunny-mega 0.448394 normal fighting
+lucario-mega 0.516652 fighting steel
+lycanroc-dusk 0.515318 rock
+lycanroc-midnight 0.379809 rock
+magearna-original 0.934140 steel fairy
 manectric-mega 0.855571 electric
 marowak-alola 0.170782 fire ghost
 mawile-mega 0.387035 steel fairy
-medicham-mega 0.551012 fighting psychic
-meloetta-pirouette 0.937489 normal fighting
-meowstic-female 0.947413 psychic
-meowth-alola 0.737070 dark
-metagross-mega 0.573861 steel psychic
-mewtwo-megax 0.861317 psychic fighting
-mewtwo-megay 0.853595 psychic
+medicham-mega 0.551003 fighting psychic
+meloetta-pirouette 0.937486 normal fighting
+meowstic-female 0.947445 psychic
+meowth-alola 0.737125 dark
+metagross-mega 0.573843 steel psychic
+mewtwo-megax 0.861137 psychic fighting
+mewtwo-megay 0.853536 psychic
 mimikyu-busted 0.762572 ghost fairy
-minior-blue 0.788463 rock flying
+minior-blue 0.788461 rock flying
 minior-green 0.693518 rock flying
 minior-indigo 0.581667 rock flying
 minior-orange 0.690155 rock flying
 minior-red 0.500028 rock flying
 minior-violet 0.599288 rock flying
 minior-yellow 0.901338 rock flying
-muk-alola 0.550514 poison dark
-necrozma-dawn 0.165959 psychic ghost
-necrozma-dusk 0.157053 psychic steel
+muk-alola 0.550527 poison dark
+necrozma-dawn 0.166025 psychic ghost
+necrozma-dusk 0.157076 psychic steel
 necrozma-ultra 0.983557 psychic dragon
 ninetales-alola 0.908627 ice fairy
-oricorio-pau 0.896392 psychic flying
-oricorio-pom-pom 0.884229 electric flying
-oricorio-sensu 0.594682 ghost flying
-persian-alola 0.797777 dark
-pichu-spiky-eared 0.859349 electric
-pidgeot-mega 0.588606 normal flying
+oricorio-pau 0.896303 psychic flying
+oricorio-pom-pom 0.884138 electric flying
+oricorio-sensu 0.594580 ghost flying
+persian-alola 0.797847 dark
+pichu-spiky-eared 0.859343 electric
+pidgeot-mega 0.588582 normal flying
 pikachu-alola-cap 0.748748 electric
-pikachu-belle 0.460390 electric
-pikachu-cosplay 0.819826 electric
-pikachu-hoenn-cap 0.733335 electric
+pikachu-belle 0.460328 electric
+pikachu-cosplay 0.819721 electric
+pikachu-hoenn-cap 0.733284 electric
 pikachu-kalos-cap 0.730766 electric
-pikachu-libre 0.701749 electric
-pikachu-original-cap 0.751891 electric
-pikachu-partner-cap 0.793362 electric
-pikachu-phd 0.817457 electric
-pikachu-pop-star 0.824523 electric
-pikachu-rock-star 0.801017 electric
+pikachu-libre 0.701722 electric
+pikachu-original-cap 0.751856 electric
+pikachu-partner-cap 0.793263 electric
+pikachu-phd 0.817438 electric
+pikachu-pop-star 0.824598 electric
+pikachu-rock-star 0.801080 electric
 pikachu-sinnoh-cap 0.731365 electric
-pikachu-starter 0.779951 electric
-pikachu-unova-cap 0.748028 electric
-pinsir-mega 0.715229 bug flying
+pikachu-starter 0.779938 electric
+pikachu-unova-cap 0.748011 electric
+pinsir-mega 0.715233 bug flying
 pyroar-female 0.622970 fire normal
 raichu-alola 0.587412 electric psychic
-raticate-alola 0.298136 dark normal
-rattata-alola 0.279785 dark normal
-rayquaza-mega 0.358664 dragon flying
-rotom-fan 0.561428 electric flying
-rotom-frost 0.578705 electric ice
-rotom-heat 0.532561 electric fire
-rotom-mow 0.548504 electric grass
-rotom-wash 0.543368 electric water
+raticate-alola 0.298141 dark normal
+rattata-alola 0.279597 dark normal
+rayquaza-mega 0.358596 dragon flying
+rotom-fan 0.561522 electric flying
+rotom-frost 0.578770 electric ice
+rotom-heat 0.532651 electric fire
+rotom-mow 0.548603 electric grass
+rotom-wash 0.543566 electric water
 sableye-mega 0.318005 dark ghost
 salamence-mega 0.356692 dragon flying
 sandshrew-alola 0.620797 ice steel
@@ -172,36 +172,36 @@ sandslash-alola 0.938831 ice steel
 sawsbuck-fall 0.340528 normal grass
 sawsbuck-spring 0.313315 normal grass
 sawsbuck-summer 0.330710 normal grass
-sawsbuck-winter 0.358924 normal grass
-sceptile-mega 0.449574 grass dragon
+sawsbuck-winter 0.358921 normal grass
+sceptile-mega 0.449548 grass dragon
 scizor-mega 0.408825 bug steel
 sharpedo-mega 0.787752 water dark
 shaymin-sky 0.923360 grass flying
 shellos-east 0.617075 water
 shellos-west 0.892310 water
-silvally-bug 0.869919 bug
+silvally-bug 0.869940 bug
 silvally-dark 0.862059 dark
-silvally-dragon 0.870931 dragon
-silvally-electric 0.870622 electric
-silvally-fairy 0.870699 fairy
-silvally-fighting 0.867865 fighting
-silvally-fire 0.865816 fire
-silvally-flying 0.864330 flying
+silvally-dragon 0.870946 dragon
+silvally-electric 0.870643 electric
+silvally-fairy 0.870709 fairy
+silvally-fighting 0.867880 fighting
+silvally-fire 0.865830 fire
+silvally-flying 0.864345 flying
 silvally-ghost 0.868906 ghost
-silvally-grass 0.866917 grass
-silvally-ground 0.865256 ground
-silvally-ice 0.878942 ice
-silvally-normal 0.606023 normal
-silvally-poison 0.864999 poison
-silvally-psychic 0.866908 psychic
+silvally-grass 0.866932 grass
+silvally-ground 0.865271 ground
+silvally-ice 0.878957 ice
+silvally-normal 0.606026 normal
+silvally-poison 0.865013 poison
+silvally-psychic 0.866923 psychic
 silvally-rock 0.869141 rock
-silvally-steel 0.849085 steel
-silvally-water 0.876640 water
-slowbro-mega 0.786398 water psychic
-steelix-mega 0.585307 steel ground
-swampert-mega 0.564881 water ground
+silvally-steel 0.849100 steel
+silvally-water 0.876655 water
+slowbro-mega 0.786334 water psychic
+steelix-mega 0.585319 steel ground
+swampert-mega 0.564918 water ground
 thundurus-therian 0.936632 electric flying
-tornadus-therian 0.620053 flying
+tornadus-therian 0.620061 flying
 tyranitar-mega 0.665245 rock dark
 unown-a 0.215458 psychic
 unown-b 0.483711 psychic
@@ -231,29 +231,29 @@ unown-w 0.506860 psychic
 unown-x 0.374727 psychic
 unown-y 0.370990 psychic
 unown-z 0.367052 psychic
-venusaur-mega 0.703399 grass poison
-vivillon-archipelago 0.629559 bug flying
-vivillon-continental 0.321232 bug flying
-vivillon-elegant 0.268352 bug flying
-vivillon-fancy 0.318961 bug flying
-vivillon-garden 0.394234 bug flying
-vivillon-high-plains 0.290953 bug flying
-vivillon-icy-snow 0.350448 bug flying
-vivillon-jungle 0.329046 bug flying
-vivillon-marine 0.587603 bug flying
-vivillon-modern 0.329469 bug flying
-vivillon-monsoon 0.582985 bug flying
-vivillon-ocean 0.636646 bug flying
-vivillon-poke-ball 0.279704 bug flying
-vivillon-polar 0.227638 bug flying
-vivillon-river 0.565740 bug flying
-vivillon-sandstorm 0.311800 bug flying
-vivillon-savanna 0.591089 bug flying
-vivillon-sun 0.607804 bug flying
-vivillon-tundra 0.603521 bug flying
-vulpix-alola 0.986573 ice
+venusaur-mega 0.703375 grass poison
+vivillon-archipelago 0.629586 bug flying
+vivillon-continental 0.321265 bug flying
+vivillon-elegant 0.268468 bug flying
+vivillon-fancy 0.318972 bug flying
+vivillon-garden 0.394256 bug flying
+vivillon-high-plains 0.290970 bug flying
+vivillon-icy-snow 0.350453 bug flying
+vivillon-jungle 0.329077 bug flying
+vivillon-marine 0.587747 bug flying
+vivillon-modern 0.329489 bug flying
+vivillon-monsoon 0.582979 bug flying
+vivillon-ocean 0.636662 bug flying
+vivillon-poke-ball 0.279714 bug flying
+vivillon-polar 0.227767 bug flying
+vivillon-river 0.565752 bug flying
+vivillon-sandstorm 0.311862 bug flying
+vivillon-savanna 0.591109 bug flying
+vivillon-sun 0.607952 bug flying
+vivillon-tundra 0.603528 bug flying
+vulpix-alola 0.986526 ice
 wishiwashi-school 0.387148 water
 wormadam-sandy 0.697294 bug ground
 wormadam-trash 0.589183 bug steel
 zygarde-10 0.272329 dragon ground
-zygarde-complete 0.268322 dragon ground
+zygarde-complete 0.268343 dragon ground
