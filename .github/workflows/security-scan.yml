@@ -2,8 +2,8 @@ name: 依存パッケージに既知の脆弱性がないか定期的に検査�
 
 on:
   schedule:
-    # 毎日、日本時間09:00（UTC 00:00）に実行する。
-    - cron: '0 0 * * *'
+    # 毎週金曜、日本時間04:30（UTC 木曜19:30）に実行する。
+    - cron: '30 19 * * 4'
   workflow_dispatch:
   pull_request:
     paths:
