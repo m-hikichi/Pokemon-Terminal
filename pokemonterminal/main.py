@@ -39,7 +39,7 @@ def _next_form(base, options):
     key = base.get_id() if base else 'all'
     state = Path(folder) / 'pokemon-terminal' / f'{display}-{mode}-{key}.txt'
     forms = Filter.filtered_list
-    forms.sort(key=lambda p: p.get_name().replace('-mega-', '-mega'))
+    forms.sort(key=lambda p: p.form_order())
     count = options.mega or options.extras
     if count > 1:
         return forms[(count - 1) % len(forms)], state
@@ -90,15 +90,14 @@ def main(argv=None):
     elif options.id <= 0:
         target = random.choice(Filter.filtered_list)
     else:
-        options.id -= 1
-        if len(Filter.POKEMON_LIST) > options.id:
+        if Filter.DATABASE.pokemon_id_exists(options.id):
             if len(sys.argv) > 2:
                 print("ID has been specified, ignoring all filters.")
             size = 1
-            target = Filter.POKEMON_LIST[options.id]
+            target = Filter.DATABASE.get_pokemon_by_id(options.id)
             Filter.filtered_list = [target]
         else:
-            print("Invalid id specified")
+            print(f"図鑑番号は1から{Filter.DATABASE.MAX_ID}の範囲で指定してください。")
             return
 
     if options.verbose or options.dry_run:

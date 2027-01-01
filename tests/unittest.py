@@ -36,6 +36,8 @@ def test_database_single_arg(arg):
         print_items(db.get_unova())
     elif arg == "get_kalos":
         print_items(db.get_kalos())
+    elif arg == "get_alola":
+        print_items(db.get_alola())
     elif arg == "get_extra":
         print_items(db.get_extra())
     elif arg == "get_random":

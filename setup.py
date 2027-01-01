@@ -32,8 +32,7 @@ setup(
     long_description="""
 Pokemon Terminal Themes.
 
-719 unique Pokemon.
-from Kanto, Johto, Hoenn, Sinnoh, Unova, and Kalos.
+809 unique Pokemon from Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos, and Alola.
 
 Change the Terminal Background & Desktop Wallpaper.
 Supports iTerm2, Terminology, Tilix and ConEmu.""",

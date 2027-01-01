@@ -2,6 +2,7 @@
 
 import os
 import random
+import unicodedata
 
 
 class Pokemon:
@@ -54,6 +55,13 @@ class Pokemon:
         return self.is_extra() and self.get_name().endswith(
             ('-mega', '-megax', '-megay', '-megaz', '-mega-x', '-mega-y', '-mega-z'))
 
+    def form_order(self):
+        if not self.is_extra():
+            return ()  # Keep the numbered entries in their original order.
+        species, _, form = self.get_name().replace('-mega-', '-mega').partition('-')
+        # Show Unown's punctuation marks after A–Z.
+        return species, species == 'unown' and len(form) > 1, form
+
     def is_form_of(self, base):
         return self.is_extra() and self.get_name().startswith(base.get_name() + '-')
 
@@ -73,18 +81,47 @@ class Database:
     }
     POKEMON_TYPES = tuple(TYPE_LABELS)
     FORM_LABELS = {
-        'east': 'ひがしのうみ', 'west': 'にしのうみ', 'blue': 'あおすじ',
+        'east': 'ひがしのうみ', 'west': 'にしのうみ', 'basculin-blue': 'あおすじ',
         'spring': 'はる', 'summer': 'なつ', 'fall': 'あき', 'winter': 'ふゆ',
         'sandy': 'すなちのミノ', 'trash': 'ゴミのミノ',
         'hail': 'ゆきぐも', 'rain': 'あまみず', 'sun': 'たいよう',
         'attack': 'アタック', 'defense': 'ディフェンス', 'speed': 'スピード',
         'origin': 'オリジン', 'resolute': 'かくごのすがた', 'therian': 'れいじゅう',
-        'black': 'ブラック', 'white': 'ホワイト', 'pirouette': 'ステップ', 'sky': 'スカイ',
+        'black': 'ブラック', 'kyurem-white': 'ホワイト', 'pirouette': 'ステップ', 'sky': 'スカイ',
         'fan': 'スピン', 'frost': 'フロスト', 'heat': 'ヒート', 'mow': 'カット', 'wash': 'ウォッシュ',
+        'alola': 'アローラのすがた', 'sunshine': 'ポジフォルム', 'zen': 'ダルマモード',
+        'female': 'メスのすがた', 'blade': 'ブレードフォルム', 'eternal': 'えいえんのはな',
+        'burn': 'ブレイズカセット', 'chill': 'フリーズカセット', 'douse': 'アクアカセット', 'shock': 'イナズマカセット',
+        'icy-snow': 'ひょうせつのもよう', 'polar': 'ゆきぐにのもよう', 'tundra': 'せつげんのもよう',
+        'continental': 'たいりくのもよう', 'garden': 'ていえんのもよう', 'elegant': 'みやびなもよう',
+        'modern': 'モダンなもよう', 'marine': 'マリンのもよう', 'archipelago': 'ぐんとうのもよう',
+        'high-plains': 'こうやのもよう', 'sandstorm': 'さじんのもよう', 'river': 'たいがのもよう',
+        'monsoon': 'スコールのもよう', 'savanna': 'サバンナのもよう', 'vivillon-sun': 'たいようのもよう',
+        'ocean': 'オーシャンのもよう', 'jungle': 'ジャングルのもよう', 'fancy': 'ファンシーなもよう',
+        'poke-ball': 'ボールのもよう', 'heart': 'ハートカット', 'star': 'スターカット', 'diamond': 'ダイヤカット',
+        'debutante': 'レディカット', 'matron': 'マダムカット', 'dandy': 'ジェントルカット',
+        'la-reine': 'クイーンカット', 'kabuki': 'カブキカット', 'pharaoh': 'キングダムカット',
+        'blue': 'あおいはな', 'white': 'しろいはな', 'yellow': 'きいろのはな', 'orange': 'オレンジいろのはな',
+        '10': '10％フォルム', 'complete': 'パーフェクトフォルム', 'starter': '相棒',
+        'original-cap': 'オリジナルキャップ', 'hoenn-cap': 'ホウエンキャップ', 'sinnoh-cap': 'シンオウキャップ',
+        'unova-cap': 'イッシュキャップ', 'kalos-cap': 'カロスキャップ', 'alola-cap': 'アローラキャップ',
+        'partner-cap': 'キミにきめたキャップ', 'midnight': 'まよなかのすがた', 'lycanroc-dusk': 'たそがれのすがた',
+        'pom-pom': 'ぱちぱちスタイル', 'pau': 'ふらふらスタイル', 'sensu': 'まいまいスタイル',
+        'school': 'むれたすがた', 'busted': 'ばれたすがた', 'original': '500ねんまえのいろ',
+        'minior-red': 'あかいろのコア', 'minior-orange': 'だいだいいろのコア', 'minior-yellow': 'きいろのコア',
+        'minior-green': 'みどりいろのコア', 'minior-blue': 'みずいろのコア', 'minior-indigo': 'あおいろのコア',
+        'minior-violet': 'むらさきいろのコア', 'necrozma-dusk': 'たそがれのたてがみ', 'dawn': 'あかつきのつばさ',
+    }
+    FORM_NAMES = {
+        'pichu-spiky-eared': 'ギザみみピチュー', 'greninja-ash': 'サトシゲッコウガ',
+        'hoopa-unbound': 'ときはなたれしフーパ', 'necrozma-ultra': 'ウルトラネクロズマ',
+        'pikachu-rock-star': 'ハードロック・ピカチュウ', 'pikachu-belle': 'マダム・ピカチュウ',
+        'pikachu-pop-star': 'アイドル・ピカチュウ', 'pikachu-phd': 'ドクター・ピカチュウ',
+        'pikachu-libre': 'マスクド・ピカチュウ', 'pikachu-cosplay': 'おきがえピカチュウ',
     }
     __directory = ""  # The global location of the code.
-    MAX_ID = 719  # Highest possible Pokemon ID.
-    REGIONS = ('kanto', 'johto', 'hoenn', 'sinnoh', 'unova', 'kalos')
+    MAX_ID = 809  # Highest possible Pokemon ID.
+    REGIONS = ('kanto', 'johto', 'hoenn', 'sinnoh', 'unova', 'kalos', 'alola')
 
     def __init__(self):
         self.__pokemon_list = []
@@ -121,17 +158,25 @@ class Database:
 
     def display_name(self, pokemon):
         name = pokemon.get_name()
-        species, _, form = name.partition('-') if pokemon.is_extra() else (name, '', '')
-        label = self.__japanese_names.get(species)
-        if not label:
-            return name.title()
+        label = self.__japanese_names.get(name)
+        return f"{label} [{name.title()}]" if label else name.title()
+
+    def __form_name(self, pokemon, label):
+        name = pokemon.get_name()
+        species, _, form = name.partition('-')
+        if name in self.FORM_NAMES:
+            return self.FORM_NAMES[name]
         if pokemon.is_mega():
-            label = 'メガ' + label + form.removeprefix('mega').lstrip('-').upper()
-        elif form in self.TYPE_LABELS:
-            label += f"（{self.TYPE_LABELS[form]}タイプ）"
-        elif form:
-            label += f"（{self.FORM_LABELS.get(form, form)}）"
-        return f"{label} [{name.title()}]"
+            return 'メガ' + label + form.removeprefix('mega').lstrip('-').upper()
+        if form == 'primal':
+            return 'ゲンシ' + label
+        if species == 'unown':
+            letter = {'exclamation': '！', 'question': '？'}.get(form, form.upper())
+            return f"{label}（{letter}）"
+        if form in self.TYPE_LABELS:
+            return f"{label}（{self.TYPE_LABELS[form]}タイプ）"
+        detail = self.FORM_LABELS.get(name, self.FORM_LABELS.get(form, form))
+        return f"{label}（{detail}）"
 
     def get_all(self):
         # Get all the Pokemon.
@@ -162,6 +207,9 @@ class Database:
     def get_kalos(self):
         # Get all the Pokemon from the Kalos region.
         return self.__get_region("kalos")
+
+    def get_alola(self):
+        return self.__get_region("alola")
 
     def get_extra(self):
         # Get all the Extra Pokemon images available.
@@ -283,7 +331,8 @@ class Database:
                 father = self.__pokemon_dictionary.get(name.split("-")[0])
                 if name in forms:
                     level, primary, *secondary = forms[name]
-                    pokemon = Pokemon(None, name, father.get_region(), path,
+                    region = 'alola' if name.endswith('-alola') else father.get_region()
+                    pokemon = Pokemon(None, name, region, path,
                                       primary, secondary[0] if secondary else "", level)
                 elif father is not None:
                     pokemon = Pokemon(None, name, father.get_region(),
@@ -323,7 +372,21 @@ class Database:
                     raise Exception("Duplicate localized names detected: "
                                     + alias)
                 self.__pokemon_dictionary[alias] = pokemon
-                self.__japanese_names[pokemon.get_name()] = alias
+                self.__japanese_names[pokemon.get_name()] = line.strip()
+
+        for pokemon in self.get_extra():
+            name = pokemon.get_name()
+            base = self.__japanese_names.get(name.partition('-')[0])
+            if not base:
+                continue
+            label = self.__form_name(pokemon, base)
+            self.__japanese_names[name] = label
+            aliases = [label, label.replace('（', '').replace('）', '')]
+            if name.endswith('-alola'):
+                aliases.append('アローラ' + base)
+            for alias in aliases:
+                if self.__pokemon_dictionary.setdefault(self.__normalize_name(alias), pokemon) is not pokemon:
+                    raise ValueError("Duplicate localized name: " + alias)
 
     def __determine_region(self, identifier):
         """Determine which region a Pokemon is from."""
@@ -340,10 +403,12 @@ class Database:
             return "sinnoh"
         elif identifier < 650:
             return "unova"
-        elif identifier < 720:
+        elif identifier < 722:
             return "kalos"
+        elif identifier <= self.MAX_ID:
+            return "alola"
         else:
-            raise Exception("Pokemon ID cannot be greater than 719.")
+            raise Exception(f"Pokemon ID cannot be greater than {self.MAX_ID}.")
 
     def __determine_folder(self, identifier):
         # Determine which folder a Pokemon is from.
@@ -352,7 +417,8 @@ class Database:
                        "hoenn": "III - Hoenn",
                        "sinnoh": "IV - Sinnoh",
                        "unova": "V - Unova",
-                       "kalos": "VI - Kalos"}
+                       "kalos": "VI - Kalos",
+                       "alola": "VII - Alola"}
         suffix = suffix_dict.get(self.__determine_region(identifier))
         return os.path.join(self.directory, "Images", f"Generation {suffix}")
 
@@ -360,4 +426,4 @@ class Database:
     def __normalize_name(name):
         if not isinstance(name, str):
             return name
-        return name.strip().lower()
+        return unicodedata.normalize('NFKC', name.strip()).lower()
